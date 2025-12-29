@@ -1,0 +1,171 @@
+<oh-spin class="content" [ohSpinning]="infoLoading" [ohTip]="infoLoadingMessage">
+  <div class="title">Định danh bệnh nhân</div>
+  <oh-row [ohGutter]="[8, 8]" class="thong-tin-benh-nhan">
+    <oh-col [ohSpan]="isBHYTVisible?12:24" class="form-thong-tin" [ngClass]="{ 'vien-phi': !isBHYT }">
+      <oh-row [ohGutter]="[16, 16]">
+        <oh-col [ohSpan]="24" class="ten mb-4">
+          {{
+          thongTinBenhNhan.hoTen +
+          " - " +
+          thongTinBenhNhan.gioiTinh +
+          " - " +
+          thongTinBenhNhan.ngaySinh
+          }}
+        </oh-col>
+        <oh-col [ohSpan]="6"><strong>Địa chỉ</strong></oh-col>
+        <oh-col [ohSpan]="18">{{
+          thongTinBenhNhan?.diaChi?.text
+          }}</oh-col>
+        <oh-col [ohSpan]="6"><strong>Tỉnh</strong></oh-col>
+        <oh-col [ohSpan]="18">
+          <oh-select ohSize="large" ohShowSearch ohPlaceHolder="Chọn tỉnh/thành phố" [(ngModel)]="tinh"
+            (ngModelChange)="onTinhChange()" [ohDropdownMatchSelectWidth]="false">
+            <oh-option *ngFor="let item of dsTinh" [ohLabel]="item.name" [ohValue]="item"></oh-option>
+          </oh-select>
+        </oh-col>
+        <oh-col [ohSpan]="6"><strong>Xã/phường</strong></oh-col>
+        <oh-col [ohSpan]="18">
+          <oh-select ohSize="large" ohShowSearch ohPlaceHolder="Chọn xã/phường" [(ngModel)]="xa"
+            [ohDropdownMatchSelectWidth]="false">
+            <oh-option *ngFor="let item of dsXa" [ohLabel]="item.name" [ohValue]="item"></oh-option>
+          </oh-select>
+        </oh-col>
+        <oh-col [ohSpan]="6"><strong>CCCD</strong></oh-col>
+        <oh-col [ohSpan]="18">{{thongTinBenhNhan.cccd}}</oh-col>
+        <oh-col [ohSpan]="6"><strong>SĐT</strong><span style="color: red">*</span></oh-col>
+        <oh-col [ohSpan]="18">
+          <input id="sdt" type="text" [(ngModel)]="thongTinBenhNhan.sdt" (ngModelChange)="onInput()"
+            (keyup.enter)="back()" autofocus="sdtFocus" inputmode="numeric" autocomplete="off"
+            oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10);" />
+        </oh-col>
+        <ng-container *ngIf="cauHinh?.hisProvider.toUpperCase() == 'VNPT'">
+          <oh-col [ohSpan]="6"><strong>Dân tộc</strong></oh-col>
+          <oh-col [ohSpan]="18">
+          <oh-select ohSize="large" ohShowSearch ohPlaceHolder="Chọn dân tộc" [(ngModel)]="danToc"
+            [ohDropdownMatchSelectWidth]="false">
+            <oh-option *ngFor="let item of dsDanToc" [ohLabel]="item.name" [ohValue]="item"></oh-option>
+          </oh-select>
+          </oh-col>
+          <!-- <oh-col [ohSpan]="18">{{thongTinBenhNhan.danToc}}</oh-col> -->
+        </ng-container>
+        <oh-col [ohSpan]="6"><strong>Nghề nghiệp</strong></oh-col> 
+        <oh-col [ohSpan]="18">
+          <oh-select ohSize="large" ohShowSearch ohPlaceHolder="Chọn nghề nghiệp" [(ngModel)]="ngheNghiep"
+            [ohDropdownMatchSelectWidth]="false">
+            <oh-option *ngFor="let item of dsNgheNghiep" [ohLabel]="item.name" [ohValue]="item"></oh-option>
+          </oh-select>
+        </oh-col>
+        <oh-col [ohSpan]="6"><strong>Quốc tịch</strong></oh-col> 
+        <oh-col [ohSpan]="18">
+          <oh-select ohSize="large" ohShowSearch ohPlaceHolder="Chọn quốc tịch" [(ngModel)]="quocTich"
+            [ohDropdownMatchSelectWidth]="false">
+            <oh-option *ngFor="let item of dsQuocTich" [ohLabel]="item.name" [ohValue]="item"></oh-option>
+          </oh-select>
+        </oh-col>
+        
+        <ng-container *ngIf="cauHinh?.hisProvider.toUpperCase() == 'EHC'">
+          <oh-col [ohSpan]="6"><strong>Dân tộc</strong></oh-col>
+          <oh-col [ohSpan]="18">
+            <oh-select ohSize="large" ohShowSearch ohPlaceHolder="Chọn dân tộc" [(ngModel)]="danToc"
+              [ohDropdownMatchSelectWidth]="false">
+              <oh-option *ngFor="let item of dsDanToc" [ohLabel]="item.ten" [ohValue]="item"></oh-option>
+            </oh-select>
+          </oh-col>
+          <oh-col [ohSpan]="6"><strong>Quốc tịch</strong></oh-col>
+          <oh-col [ohSpan]="18">
+            <oh-select ohSize="large" ohShowSearch ohPlaceHolder="Chọn quốc tịch" [(ngModel)]="quocTich"
+              [ohDropdownMatchSelectWidth]="false">
+              <oh-option *ngFor="let item of dsQuocTich" [ohLabel]="item.ten" [ohValue]="item"></oh-option>
+            </oh-select>
+          </oh-col>
+          <oh-col [ohSpan]="6"><strong>Nghề nghiệp</strong></oh-col>
+          <oh-col [ohSpan]="18">
+            <oh-select ohSize="large" ohShowSearch ohPlaceHolder="Chọn nghề nghiệp" [(ngModel)]="ngheNghiep"
+              [ohDropdownMatchSelectWidth]="false">
+              <oh-option *ngFor="let item of dsNgheNghiep" [ohLabel]="item.ten" [ohValue]="item"></oh-option>
+            </oh-select>
+          </oh-col>
+        </ng-container>
+      </oh-row>
+    </oh-col>
+    <oh-col [ohSpan]="12" class="form-bhyt">
+      <div *ngIf="isBHYTVisible" class="bhyt-layout">
+        <div class="bhyt-layout-2">
+          <div oh-row [ohGutter]="[16, 16]" style="height: 100%;">
+            <div oh-col ohSpan="7">
+              <div class="logo-bhyt">
+                <img src="assets/logo_bhxhvn.png" height="60px" alt="">
+              </div>
+              <div class="anh-dai-dien"></div>
+            </div>
+            <div oh-col ohSpan="17">
+              <div class="tieu-de">
+                <div class="co-quan">BẢO HIỂM XÃ HỘI VIỆT NAM</div>
+                <div class="ten-the">THẺ BẢO HIỂM Y TẾ</div>
+                <div class="ma-the">Mã số: {{thongTinBenhNhan.bhyt?.soThe}}</div>
+              </div>
+              <div class="thong-tin">
+                <div oh-row [ohGutter]="[8, 8]">
+                  <div oh-col ohSpan="24">Họ và tên: {{thongTinBenhNhan.hoTen}}</div>
+                  <div oh-col ohSpan="14">Ngày sinh: {{thongTinBenhNhan.ngaySinh}}</div>
+                  <div oh-col ohSpan="10">Giới tính: {{thongTinBenhNhan.gioiTinh}}</div>
+                  <div oh-col ohSpan="8">Nơi ĐK KCB BD:</div>
+                  <div oh-col ohSpan="16">{{thongTinBenhNhan.bhyt.tenDKBD}}</div>
+                  <div oh-col ohSpan="18">Giá trị sử dụng: từ {{thongTinBenhNhan.bhyt?.ngayBatDau}}</div>
+                  <div oh-col ohSpan="6">Mã: {{thongTinBenhNhan.bhyt?.maKCBBD}}</div>
+                  <div oh-col ohSpan="24">Thời điểm đủ 05 năm liên tục: đến {{thongTinBenhNhan.bhyt?.ngayKetThuc}}</div>
+                  <div oh-col ohSpan="24">Nơi cấp, đổi thẻ BHYT: {{thongTinBenhNhan.bhyt.cqBHXH}}</div>
+                </div>
+              </div>
+              <div oh-row [ohGutter]="[8, 8]">
+                <div oh-col ohSpan="7">
+                  <div class="qr-code">
+
+                  </div>
+                </div>
+                <div oh-col ohSpan="17">
+                  <div class="chu-ky">
+                    <div class="ngay-ky">Ngày...tháng...năm.......</div>
+                    <div class="nguoi-ky">TL. GIÁM ĐỐC TRƯỞNG BAN QLT VÀ PT NGƯỜI THAM GIA</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </oh-col>
+  </oh-row>
+  <div class="button-group">
+    <!-- <button *ngIf="backUrl?.includes('dang-ky-kham')" class="button1" (click)="laySoNgay()">
+      <strong>Lấy số ngay</strong>
+    </button> -->
+    <button class="button2" (click)="back()">
+      <strong>Tiếp tục</strong>
+    </button>
+    <button class="button3" routerLink="/">
+      <strong>Thoát (<auto-back-home-comp></auto-back-home-comp>)</strong>
+    </button>
+  </div>
+</oh-spin>
+
+<oh-drawer ohWidth="100%" [ohVisible]="cameraDrawerVisible" ohPlacement="right" ohMaskClosable="false"
+  ohClosable="false" (ohOnClose)="closeCamera()">
+  <ng-container *ohDrawerContent>
+    <oh-spin class="camera-drawer" [ohSpinning]="webcamLoading" [ohTip]="webcamLoadingMessage">
+      <h1 style="text-align: center">
+        Đưa khuôn mặt của bạn vào chính giữa khung hình để tiến hành định danh
+      </h1>
+      <video id="video" #video autoplay></video>
+      <canvas #canvas style="display: none;"></canvas>
+      <div class="button-group">
+        <!-- <button class="button2" oh-button ohType="primary" (click)="takeSnapshot()">
+          Chụp ảnh
+        </button> -->
+        <button *ngIf="devices.length" class="button1" oh-button ohType="primary" (click)="changeCamera()">
+          Đổi camera
+        </button>
+      </div>
+    </oh-spin>
+  </ng-container>
+</oh-drawer>

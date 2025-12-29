@@ -1,0 +1,369 @@
+.content {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+@media screen and (max-height: 878px) {
+  .content {
+    height: 878px;
+  }
+}
+
+.instruction {
+  height: 70%;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.5rem;
+  line-height: 1.5rem;
+  margin-bottom: 5px;
+}
+
+strong {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 0.8rem;
+  letter-spacing: 0em;
+  text-align: left;
+}
+
+span {
+  font-size: 1rem;
+}
+
+.box {
+  border-style: solid;
+  border-color: #75818f !important;
+  border-width: 1px;
+  border-radius: 15px;
+}
+
+oh-steps.box {
+  width: 90%;
+  height: 80px;
+  border-radius: 35px;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  box-shadow: 0px 4px 4px 0px #00000040;
+}
+
+oh-steps::ng-deep .ui-steps {
+  align-items: center;
+  justify-content: space-around;
+  flex-direction: row;
+}
+
+oh-steps::ng-deep .ui-steps-item-title {
+  white-space: wrap;
+}
+
+oh-steps::ng-deep .ui-steps-item-container {
+  display: inline-flex;
+  align-items: center;
+}
+
+.step-content {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+oh-spin {
+  height: 83%;
+  width: 97%;
+  margin-top: 10px;
+}
+
+oh-spin::ng-deep .ui-spin-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+oh-spin::ng-deep .ui-spin-text {
+  font-size: 0.9rem;
+}
+
+.thong-tin-benh-nhan {
+  width: 93%;
+  text-align: left;
+  font-weight: bold;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.select-button {
+  width: 45%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.select-button oh-select {
+  width: 30vw;
+  height: 5vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dich-vu-phong-kham {
+  width: 100%;
+  height: 80%;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.khung-chon-dich-vu,
+.khung-chon-phong-kham {
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: 0px 4px 4px 0px #00000040;
+}
+
+.khung-chon-dich-vu {
+  height: 100%;
+  width: 33%;
+  float: left;
+}
+
+.khung-chon-phong-kham {
+  height: 100%;
+  width: 66%;
+  float: right;
+}
+
+.ds-dich-vu-title {
+  text-align: center;
+  border-bottom: 1px black solid;
+  width: 100%;
+  height: 6%;
+}
+
+.ds-phong-kham-title {
+  text-align: center;
+  border-bottom: 1px black solid;
+  width: 100%;
+  height: 6%;
+}
+
+.ds-dich-vu {
+  width: 100%;
+  height: 94%;
+  overflow-y: scroll;
+}
+
+.ds-phong-kham {
+  width: 100%;
+  height: 94%;
+  overflow-y: scroll;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+}
+
+.dich-vu {
+  margin-bottom: 8px;
+  margin-top: 8px;
+  width: 100%;
+  height: auto;
+  padding: 20px 20px 20px 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  color: white;
+}
+
+.dich-vu.dang-chon {
+  background: linear-gradient(180deg, #2ccd32 0%, #188d1c 100%);
+}
+
+.dich-vu.khong-chon {
+  background: linear-gradient(180deg, #4baec9 0%, #2794c0 100%);
+}
+
+.ten-dich-vu {
+  line-height: 28px;
+}
+
+.phong-kham {
+  margin: 4px;
+  width: 48.5%;
+  height: 23.5%;
+  border-radius: 10px;
+}
+
+.ten-phong-kham {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  width: 100%;
+  height: 50%;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  line-height: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding-inline: 6px;
+}
+
+.phong-kham.dang-chon .ten-phong-kham {
+  background: linear-gradient(180deg, #2ccd32 0%, #188d1c 100%);
+}
+
+.phong-kham.khong-chon .ten-phong-kham {
+  background: linear-gradient(180deg, #4baec9 0%, #2794c0 100%);
+}
+
+.thong-tin-phong-kham {
+  width: 100%;
+  height: 50%;
+}
+
+.thong-tin-phong-kham * {
+  font-size: 0.8rem;
+}
+
+.dang-ky {
+  height: 100%;
+  width: 50%;
+  border-right: 1px black solid;
+  float: left;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.dang-ky strong {
+  color: black;
+}
+
+.cho-kham {
+  height: 100%;
+  width: 50%;
+  float: right;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.cho-kham strong {
+  color: red;
+}
+
+.phieu {
+  width: 40vh;
+  height: 60vh;
+  border: 2px dashed #000000;
+  border-radius: 10px;
+  padding-inline: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  font-size: 1.2vh;
+}
+
+.phieu oh-row {
+  width: 100%;
+}
+
+.phieu .so-phieu {
+  font-weight: bold;
+  font-size: 5em;
+  text-align: center;
+  line-height: 1em;
+}
+
+.phieu .ten {
+  font-size: 2em;
+  font-weight: 700;
+  text-align: center;
+}
+
+.phieu .thong-tin-phieu {
+  width: 100%;
+  height: 65%;
+}
+
+.phieu .label {
+  font-size: 1.5em !important;
+  font-weight: 500;
+}
+
+.phieu .value {
+  text-align: right;
+  font-size: 1.5em !important;
+  font-weight: bold;
+}
+
+.modal-content {
+  padding: 30px;
+  font-size: 1rem;
+  font-weight: 500;
+  height: 40vh;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.modal-content * {
+  text-align: center;
+}
+
+.in-phieu {
+  width: 60%;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  height: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.rotating {
+  animation: rotating 20000s steps(160000);
+}
+
+@keyframes rotating {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-3600000deg);
+  }
+}
+
+.qr-thanh-toan {
+  text-align: center !important;
+  font-size: 0.8rem !important;
+  line-height: 2rem !important;
+  height: 100% !important;
+  width: 90% !important;
+}

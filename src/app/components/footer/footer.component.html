@@ -1,0 +1,13 @@
+<footer oh-row ohAlign="middle">
+  <div oh-col ohSpan="23">
+    <h4 oh-typography class="color-white"> {{ cauHinh?.tenBenhVien }}</h4>
+    <h6 oh-typography class="color-white website" *ngIf="cauHinh?.website">Website: <span (click)="onWebsiteClick()">{{cauHinh?.website}}</span></h6>
+  </div>
+  <div oh-col ohSpan="1" class="color-white text-center">
+    <ng-container *ngIf="cauHinh?.hisProvider?.toUpperCase() === 'VNPT'">
+      <button oh-button ohType="text" ohShape="circle" (click)="logout()">
+        <i style="color: white" oh-icon [ohType]="'SignOut'" [ohSize]="'md'"></i>
+      </button>
+    </ng-container>
+  </div>
+</footer>

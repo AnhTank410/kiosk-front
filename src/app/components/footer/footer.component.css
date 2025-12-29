@@ -1,0 +1,30 @@
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 20px;
+  background-color: #00965a;
+  color: #ffffff;
+  text-align: left;
+  user-select: none;
+}
+
+.color-white {
+  color: #ffffff;
+  font-weight: normal;
+  padding: 0;
+}
+.text-end {
+  text-align: end;
+}
+
+.website {
+  cursor: pointer;
+}
+
+[oh-icon]::before {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: bold;
+}

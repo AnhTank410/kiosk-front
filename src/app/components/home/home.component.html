@@ -1,0 +1,13 @@
+<img class="background" src="./assets/home-background.jpg">
+<div class="content">
+  <ng-container *ngFor="let child of listView">
+    <div class="icon" [routerLink]="child.routerLink && !child.isDinhDanh?child.routerLink:null"
+      [style.background-image]="child.style.backgroundImage" *ngIf="!child.isHidden"
+      (click)="child.isDinhDanh ? dinhDanh(child.routerLink) : null">
+      <i class="icon-image" oh-icon [ohSrc]="child.icon | assetUrl" [ohSize]="'xxl'"></i>
+      <div class="icon-name">
+        {{ child.title }}
+      </div>
+    </div>
+  </ng-container>
+</div>

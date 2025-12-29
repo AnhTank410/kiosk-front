@@ -1,0 +1,20 @@
+<oh-row class="" [ohGutter]="[8, 8]">
+  <oh-col ohSpan="8">
+    <div class="map">
+      <div class="title mt-5" *ngIf="thongTinCauHinh?.tenBenhVien">
+        Bản đồ {{ thongTinCauHinh.tenBenhVien }}
+      </div>    
+      <div class="button-group mb-5">
+        <button class="button2" oh-button ohSize="large" ohType="primary" routerLink="/">
+          Về trang chủ (<auto-back-home-comp></auto-back-home-comp>)
+        </button>
+      </div>
+    </div>
+  </oh-col>
+  <oh-col ohSpan="16">
+    <div *ngIf="thongTinCauHinh?.banDo" class="ban-do" id="ban-do">
+      <img class="anh-ban-do" [src]="thongTinCauHinh.banDo" />
+      <img class="vi-tri" id="vi-tri" [src]="'viTri.png' | assetUrl" oh-tooltip ohTooltipTitle="Vị trí Kiosk" ohTooltipPlacement="top" />
+    </div>
+  </oh-col>
+</oh-row>

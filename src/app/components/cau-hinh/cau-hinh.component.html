@@ -1,0 +1,193 @@
+<div class="content">
+  <div class="title">Cấu hình Kiosk</div>
+  <div class="cau-hinh">
+    <oh-row [ohGutter]="gutter">
+      <oh-col [ohSpan]="4">Tên bệnh viện:</oh-col>
+      <oh-col [ohSpan]="8">
+        <input width="100%" oh-input placeholder="Tên bệnh viện" [(ngModel)]="thongTinCauHinh.tenBenhVien" />
+      </oh-col>
+      <oh-col [ohSpan]="4">
+        <span oh-tooltip [ohTooltipTrigger]="'click'" ohTooltipTitle="Thời gian chờ thanh toán (tính bằng giây)">
+          TG chờ thanh toán:
+        </span>
+      </oh-col>
+      <oh-col [ohSpan]="8">
+        <oh-input-number [(ngModel)]="thongTinCauHinh.thoiGianChoThanhToan" [ohMin]="60" [ohMax]="10 * 60" [ohStep]="1"
+          [ohInputMode]="'numeric'"></oh-input-number>
+      </oh-col>
+      <oh-col [ohSpan]="4">
+        <span oh-tooltip [ohTooltipTrigger]="'click'"
+          ohTooltipTitle="Thời gian giữa hai lần gọi API kiểm tra thanh toán (tính bằng giây)">
+          TG kiểm tra thanh toán:
+        </span>
+      </oh-col>
+      <oh-col [ohSpan]="8">
+        <oh-input-number [(ngModel)]="thongTinCauHinh.thoiGianCheckThanhToan" [ohMin]="5" [ohMax]="20" [ohStep]="1"
+          ohInputMode="numeric"></oh-input-number>
+      </oh-col>
+      <oh-col [ohSpan]="4" ohOffset="0">Máy in phiếu:</oh-col>
+      <oh-col [ohSpan]="8">
+        <oh-select style="width: 100%" ohSize="large" ohPlaceHolder="Chọn máy in" [(ngModel)]="thongTinCauHinh.mayIn">
+          <oh-option *ngFor="let item of printerList" [ohLabel]="item" [ohValue]="item"></oh-option>
+        </oh-select>
+      </oh-col>
+      <oh-col [ohSpan]="4">Máy quét CCCD:</oh-col>
+      <oh-col [ohSpan]="8">
+        <oh-select style="width: 100%" ohSize="large" ohPlaceHolder="Chọn máy quét CCCD"
+          [(ngModel)]="thongTinCauHinh.mayQuet">
+          <oh-option *ngFor="let item of scannerTypeList" [ohLabel]="item" [ohValue]="item"></oh-option>
+        </oh-select>
+      </oh-col>
+      <oh-col [ohSpan]="4">
+        <span autocomplete="on" oh-tooltip [ohTooltipTrigger]="'click'"
+          ohTooltipTitle="Website của cơ sở y tế">Website:</span>
+      </oh-col>
+      <oh-col [ohSpan]="8">
+        <input width="100%" oh-input placeholder="Nhập website" [(ngModel)]="thongTinCauHinh.website" />
+      </oh-col>
+      <oh-col [ohSpan]="4">
+        <span oh-tooltip [ohTooltipTrigger]="'click'"
+          ohTooltipTitle="Thời gian tự động quay về màn hình chính nếu không có tương tác (tính bằng giây)">
+          TG tự động trở về:
+        </span>
+      </oh-col>
+      <oh-col [ohSpan]="8">
+        <oh-input-number [(ngModel)]="thongTinCauHinh.thoiGianAutoBackHome" [ohMin]="10" [ohMax]="100 * 60" [ohStep]="1"
+          ohInputMode="numeric"></oh-input-number>
+      </oh-col>
+      <oh-col [ohSpan]="4">Kích thước phiếu in</oh-col>
+      <oh-col [ohSpan]="2">
+        <oh-input-number [(ngModel)]="thongTinCauHinh.kichThuocPhieuIn" [ohMin]="0" [ohMax]="1000" [ohStep]="10"
+          ohInputMode="numeric"></oh-input-number>
+      </oh-col>
+      <oh-col [ohSpan]="2">Ngân hàng</oh-col>
+      <oh-col [ohSpan]="4">
+        <input width="100%" oh-input placeholder="Tên ngân hàng" [(ngModel)]="thongTinCauHinh.bank" />
+      </oh-col>
+      <oh-col [ohSpan]="4">Họ tên cán bộ</oh-col>
+      <oh-col [ohSpan]="8">
+        <input width="100%" oh-input placeholder="Họ tên cán bộ" [(ngModel)]="thongTinCauHinh.hoTenCb" />
+      </oh-col>
+      <oh-col [ohSpan]="4">CCCD cán bộ</oh-col>
+      <oh-col [ohSpan]="8">
+        <input width="100%" oh-input placeholder="CCCD cán bộ" [(ngModel)]="thongTinCauHinh.cccdCb" />
+      </oh-col>
+      <oh-col [ohSpan]="4">Đăng ký khám BHYT:</oh-col>
+      <oh-col [ohSpan]="2">
+        <div class="switch">
+          <oh-switch [(ngModel)]="thongTinCauHinh.choPhepKhamBHYT"></oh-switch>
+        </div>
+      </oh-col>
+      <oh-col [ohSpan]="4" ohOffset="0">Xác thực CCCD:</oh-col>
+      <oh-col [ohSpan]="2">
+        <div class="switch">
+          <oh-switch [(ngModel)]="thongTinCauHinh.checkAnhCCCD"></oh-switch>
+        </div>
+      </oh-col>
+      <oh-col [ohSpan]="4" ohOffset="0">Cho phép lấy số ngay:</oh-col>
+      <oh-col [ohSpan]="2">
+        <div class="switch">
+          <oh-switch [(ngModel)]="thongTinCauHinh.choPhepLaySo"></oh-switch>
+        </div>
+      </oh-col>
+      <oh-col [ohSpan]="4" ohOffset="0">Cho phép thanh toán:</oh-col>
+      <oh-col [ohSpan]="2">
+        <div class="switch">
+          <oh-switch [(ngModel)]="thongTinCauHinh.choPhepThanhToan"></oh-switch>
+        </div>
+      </oh-col>
+      <oh-col [ohSpan]="4">HIS provider</oh-col>
+      <oh-col [ohSpan]="8">
+        <input width="100%" oh-input placeholder="Nhà cung cấp HIS" [(ngModel)]="thongTinCauHinh.hisProvider" />
+      </oh-col>
+      <oh-col [ohSpan]="4">HIS url</oh-col>
+      <oh-col [ohSpan]="8">
+        <input width="100%" oh-input placeholder="Url của HIS" [(ngModel)]="thongTinCauHinh.hisUrl" />
+      </oh-col>
+      <oh-col [ohSpan]="12">
+        <oh-row [ohGutter]="gutter">
+          <oh-col [ohSpan]="8">HIS config</oh-col>
+          <oh-col [ohSpan]="16">
+            <textarea rows="5" oh-input [(ngModel)]="hisConfigString"
+              (ngModelChange)="onHisConfigStringChange($event)"></textarea>
+          </oh-col>
+          <oh-col [ohSpan]="24">
+            <oh-space>
+              <button class="button2" (click)="luuThongTinCauHinh()">
+                <strong>Lưu cấu hình</strong>
+              </button>
+              <button class="button1" (click)="goBack()">
+                <strong>Về trang chủ</strong>
+              </button>
+            </oh-space>
+          </oh-col>
+        </oh-row>
+      </oh-col>
+      <oh-col [ohSpan]="12">
+        <oh-row [ohGutter]="gutter">
+          <oh-col [ohSpan]="8">
+            <oh-space [ohDirection]="'vertical'">
+              <!-- <oh-space-item>
+                <input id="uploadInput" type="file" accept="image/*" (change)="onUpload($event)"
+                  style="display: none" />
+                <button class="map-button" (click)="upload()">Upload bản đồ</button>
+              </oh-space-item> -->
+              <oh-space-item>
+                <button class="map-button" (click)="upload()">Tải bản đồ</button>
+              </oh-space-item>
+              <oh-space-item>
+                <button class="map-button" (click)="showDrawer()">
+                  <img class="height: 1rem;" [src]="'assets/viTri.png'" />
+                  Chọn vị trí Kiosk
+                </button>
+              </oh-space-item>
+            </oh-space>
+          </oh-col>
+          <oh-col [ohSpan]="16">
+            <img *ngIf="thongTinCauHinh.banDo" width="100%" [src]="thongTinCauHinh.banDo" />
+          </oh-col>
+        </oh-row>
+      </oh-col>
+    </oh-row>
+  </div>
+</div>
+
+<oh-drawer [ohClosable]="false" [ohVisible]="drawerVisible" [ohMaskClosable]="false" [ohKeyboard]="false" ohWidth="100%"
+  ohPlacement="right" ohTitle="" [ohFooter]="null">
+  <div *ngIf="screenRatio < 16 / 9" class="drawer-content">
+    <div class="drawer-title">Cấu hình vị trí Kiosk</div>
+    <div style="font-size: 1rem">
+      Kéo thả để di chuyển vị trí Kiosk trên bản đồ.
+    </div>
+    <div *ngIf="thongTinCauHinh?.banDo" class="ban-do" id="ban-do">
+      <img width="100%" [src]="thongTinCauHinh.banDo" />
+      <img class="vi-tri" id="vi-tri" [src]="'assets/viTri.png'" oh-tooltip [ohTooltipTrigger]="'click'"
+        ohTooltipTitle="Vị trí Kiosk" ohTooltipPlacement="top" [(ohTooltipVisible)]="tooltipVisible" />
+    </div>
+    <div class="button-group">
+      <button class="button1" (click)="luuViTri()">
+        <strong>Lưu vị trí</strong>
+      </button>
+    </div>
+  </div>
+  <div *ngIf="screenRatio >= 16 / 9" class="drawer-content">
+    <oh-row [ohGutter]="[16, 16]">
+      <oh-col [ohSpan]="6">
+        <div class="drawer-title">Cấu hình vị trí Kiosk</div>
+        <div class="note">Kéo thả để di chuyển vị trí Kiosk trên bản đồ.</div>
+        <div class="button-group">
+          <button class="button1" (click)="luuViTri()">
+            <strong>Lưu vị trí</strong>
+          </button>
+        </div>
+      </oh-col>
+      <oh-col [ohSpan]="18">
+        <div *ngIf="thongTinCauHinh?.banDo" class="ban-do" id="ban-do">
+          <img width="100%" [src]="thongTinCauHinh.banDo" />
+          <img class="vi-tri" id="vi-tri" [src]="'assets/viTri.png'" oh-tooltip [ohTooltipTrigger]="'click'"
+            ohTooltipTitle="Vị trí Kiosk" ohTooltipPlacement="top" [(ohTooltipVisible)]="tooltipVisible" />
+        </div>
+      </oh-col>
+    </oh-row>
+  </div>
+</oh-drawer>

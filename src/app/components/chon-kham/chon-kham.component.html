@@ -1,0 +1,38 @@
+<oh-spin class="content" ohSpinning="false">
+  <div class="box">
+    <strong class="title">Vui lòng chọn một trong hai phương thức khám</strong>
+    <oh-row [ohGutter]="[24, 24]" class="scan-button-row">
+      <oh-col ohSpan="12">
+        <oh-row class="scan-button" (click)="dinhDanh('dang-ky-kham/false', false)">
+          <oh-col ohSpan="12">
+            <strong>Khám viện phí</strong>
+            <div class="instruction mt-5">
+              <span>Đăng ký khám theo dịch vụ và chi trả toàn bộ chi phí khám chữa bệnh.</span>
+            </div>
+          </oh-col>
+          <oh-col class="scan-image" ohSpan="12">
+            <img [src]="'vien-phi.jpg' | assetUrl" />
+          </oh-col>
+        </oh-row>
+      </oh-col>
+      <oh-col ohSpan="12">
+        <oh-row class="scan-button" (click)="dinhDanh('dang-ky-kham/true', true)">
+          <oh-col ohSpan="12">
+            <strong>Khám BHYT</strong>
+            <div class="instruction mt-5">
+              <span>Đăng ký khám thông qua thẻ bảo hiểm y tế và được hưởng quyền lợi theo quy định.</span>
+            </div>
+          </oh-col>
+          <oh-col class="scan-image" ohSpan="12">
+            <img [src]="'bhyt.png' | assetUrl" />
+          </oh-col>
+        </oh-row>
+      </oh-col>
+    </oh-row>
+  </div>
+  <div class="button-group">
+    <button class="button1" routerLink="/">
+      <strong>Về màn hình chính</strong>
+    </button>
+  </div>
+</oh-spin>

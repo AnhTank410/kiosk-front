@@ -1,0 +1,180 @@
+<div class="px-5 content">
+  <div class="title">
+    LỊCH SỬ KHÁM BỆNH: {{thongTinBenhNhan.hoTen}} - {{thongTinBenhNhan.gioiTinh}} - {{thongTinBenhNhan.ngaySinh}}
+  </div>
+  <div class="wapper">
+    <oh-row class="searchBox">
+      <oh-col class="mr-3"><span>Mã bệnh án:</span></oh-col>
+      <oh-col ohSpan="4" class="mr-5"><input class="ma-benh-an" type="text" ohSize="large" [(ngModel)]="maBenhAn"
+          oh-input /></oh-col>
+      <oh-col class="mr-3"><span>Từ ngày:</span></oh-col>
+      <oh-col ohSpan="4" class="mr-3"><oh-date-picker ohSize="large" [(ngModel)]="tuNgay" [ohPlaceHolder]="'DD/MM/YYYY'"
+          (ngModelChange)="onChange($event)"></oh-date-picker></oh-col>
+      <oh-col class="mr-3"><span>Đến ngày:</span></oh-col>
+      <oh-col ohSpan="4" class="mr-3"><oh-date-picker ohSize="large" [(ngModel)]="denNgay"
+          [ohPlaceHolder]="'DD/MM/YYYY'" (ngModelChange)="onChange($event)"></oh-date-picker></oh-col>
+      <oh-col ohSpan="4"><button class="btnSearch" oh-button ohSize="large" ohType="primary" (click)="search()">
+          Tìm kiếm
+          <i oh-icon [ohType]="'Search'" [ohSize]="'xl'"></i></button></oh-col>
+    </oh-row>
+  </div>
+  <div class="wapper">
+    <oh-table class="" #lichSuKhamTable [ohData]="getDataToShow()" [ohScroll]="{ x: '100%', y: '500px' }"
+      ohShowPagination="false" [ohPageSize]="[1000]">
+      <thead>
+        <tr>
+          <th class="borderRadiusTL" ohWidth="80px">STT</th>
+          <th>Mã bệnh án</th>
+          <th>Mã người bệnh</th>
+          <th>Tên người bệnh</th>
+          <th>Ngày sinh</th>
+          <th>SĐT</th>
+          <th class="borderRadiusTR">Ngày khám</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of lichSuKhamTable.data; index as stt" (click)="chiTiet(data)">
+          <td>{{ stt + 1 }}</td>
+          <td>{{ data.maHoSo }}</td>
+          <td>{{ data.maNb }}</td>
+          <td>{{ data.tenNb }}</td>
+          <td>{{ convertToDate(data.ngaySinh).toLocaleDateString() }}</td>
+          <td>{{ data.soDienThoai }}</td>
+          <td>{{ convertToDate(data.ngayVaoVien).toLocaleDateString() }}</td>
+        </tr>
+      </tbody>
+    </oh-table>
+    <oh-pagination class="pt-4 pb-4" [ohPageIndex]="currentPage" [ohTotal]="searchResults.length"
+      [ohShowTotal]="rangeTemplate" (ohPageIndexChange)="handlePageChange($event)"></oh-pagination>
+    <ng-template #rangeTemplate let-range="range" let-total>
+      {{ range[0] }} đến {{ range[1] }} / {{ total }}
+    </ng-template>
+  </div>
+  <div class="button-group">
+    <button class="button2" (click)="back()">
+      Về trang chủ (<auto-back-home-comp></auto-back-home-comp>)
+    </button>
+  </div>
+</div>
+
+<oh-drawer ohWidth="100%" ohClosable="false" [ohVisible]="drawerVisible" ohPlacement="right" (ohOnClose)="close()"
+  [ohFooter]="modalFooter" ohMaskClosable="false">
+  <ng-container *ohDrawerContent>
+    <ng-container *ngIf="chiTietLichSuKham">
+      <p class="modalTitle">chi tiết lịch sử khám</p>
+      <div class="w-100">
+        <div class="wapper2">
+          <oh-row [ohGutter]="[16, 24]">
+            <oh-col ohSpan="5">Mã bệnh nhân<span class="require">*</span></oh-col>
+            <oh-col ohSpan="7">
+              <div class="inputLSK">{{ chiTietLichSuKham.maNb }} 123</div>
+            </oh-col>
+            <!-- <oh-col ohSpan="6"><input type="text" ohSize="large" [(ngModel)]="chiTietLichSuKham.maBenhNhan" oh-input placeholder="Nhập mã bệnh nhân"/></oh-col> -->
+            <oh-col ohSpan="5">Mã bệnh án<span class="require">*</span></oh-col>
+            <oh-col ohSpan="7">
+              <div class="inputLSK">{{ chiTietLichSuKham.maHoSo }}</div>
+            </oh-col>
+            <!-- <oh-col ohSpan="8"><input type="text" ohSize="large" [(ngModel)]="chiTietLichSuKham.maBenhAn" oh-input placeholder="Nhập mã bệnh án"/></oh-col> -->
+          </oh-row>
+
+          <oh-row [ohGutter]="[20, 20]">
+            <oh-col ohSpan="5">CCCD<span class="require">*</span></oh-col>
+            <oh-col ohSpan="7">
+              <div class="inputLSK">
+                {{ chiTietLichSuKham.soCanCuoc }}
+              </div>
+            </oh-col>
+            <oh-col ohSpan="5">Ngày sinh<span class="require">*</span></oh-col>
+            <!-- <oh-col ohSpan="18"><oh-date-picker  ohSize="large" class="w-100" [(ngModel)]="chiTietLichSuKham.ngaySinh" (ngModelChange)="onChange($event)"></oh-date-picker></oh-col> -->
+            <oh-col ohSpan="7">
+              <div class="inputLSK">
+                {{
+                convertToDate(chiTietLichSuKham.ngaySinh).toLocaleDateString()
+                }}
+              </div>
+            </oh-col>
+          </oh-row>
+          <oh-row [ohGutter]="[20, 24]">
+            <oh-col ohSpan="5">Họ và tên<span class="require">*</span></oh-col>
+            <oh-col ohSpan="19">
+              <div class="inputLSK">{{ chiTietLichSuKham.tenNb }}</div>
+            </oh-col>
+          </oh-row>
+
+          <!-- <oh-col ohSpan="18"><input type="text" ohSize="large" [(ngModel)]="chiTietLichSuKham.cccd" oh-input placeholder="Nhập số CCCD"/></oh-col> -->
+          <oh-row [ohGutter]="[20, 24]">
+            <oh-col ohSpan="5">Số thẻ BHYT<span class="require">*</span></oh-col>
+            <oh-col ohSpan="19">
+              <div class="inputLSK">
+                {{ chiTietLichSuKham.soTheBHYT }}
+                <!-- Từ ngày:
+                {{
+                  convertToDate(chiTietLichSuKham.ngayBD).toLocaleDateString()
+                }}
+                Đến ngày:
+                {{
+                  convertToDate(chiTietLichSuKham.ngayKT).toLocaleDateString()
+                }} -->
+              </div>
+            </oh-col>
+            <!-- <oh-col ohSpan="18"><input type="text" ohSize="large" [(ngModel)]="chiTietLichSuKham.soTheBHYT" oh-input placeholder="Nhập số thẻ BHYT"/></oh-col> -->
+          </oh-row>
+          <oh-row [ohGutter]="[20, 20]">
+            <oh-col ohSpan="5">Địa chỉ BHYT<span class="require">*</span></oh-col>
+            <oh-col ohSpan="19">
+              <div class="inputLSK">
+                {{ chiTietLichSuKham.diaChiBHYT }}
+              </div>
+            </oh-col>
+            <!-- <oh-col ohSpan="18"><input type="text" ohSize="large" [(ngModel)]="chiTietLichSuKham.diaChiBHYT" oh-input placeholder="Nhập địa chỉ BHYT"/></oh-col> -->
+          </oh-row>
+          <oh-row [ohGutter]="[20, 20]">
+            <oh-col ohSpan="5">Ngày khám<span class="require">*</span></oh-col>
+            <oh-col ohSpan="19">
+              <div class="inputLSK">
+                {{
+                convertToDate(
+                chiTietLichSuKham.ngayVaoVien
+                ).toLocaleDateString()
+                }}
+              </div>
+            </oh-col>
+            <!-- <oh-col ohSpan="18"><oh-date-picker ohSize="large" class="w-100" [(ngModel)]="chiTietLichSuKham.ngayKham" (ngModelChange)="onChange($event)"></oh-date-picker></oh-col> -->
+          </oh-row>
+          <oh-row [ohGutter]="[20, 20]">
+            <oh-col ohSpan="5">Thông tin khám</oh-col>
+            <oh-col ohSpan="19">
+              <div class="inputLSK">
+                {{ chiTietLichSuKham.thongTinKham }}
+              </div>
+            </oh-col>
+            <!-- <oh-col ohSpan="18"><textarea rows="4" oh-input [(ngModel)]="chiTietLichSuKham.thongTinKham"></textarea></oh-col> -->
+          </oh-row>
+          <oh-row [ohGutter]="[20, 20]">
+            <oh-col ohSpan="5">Thông tin CLS</oh-col>
+            <oh-col ohSpan="19">
+              <div class="inputLSK">
+                {{ chiTietLichSuKham.thongTinCLS }}
+              </div>
+            </oh-col>
+            <!-- <oh-col ohSpan="18"><textarea rows="4" oh-input [(ngModel)]="chiTietLichSuKham.thongTinCLS"></textarea></oh-col> -->
+          </oh-row>
+          <oh-row [ohGutter]="[20, 20]">
+            <oh-col ohSpan="5">Thông tin thuốc</oh-col>
+            <oh-col ohSpan="19">
+              <div class="inputLSK">
+                {{ chiTietLichSuKham.thongTinThuoc }}
+              </div>
+            </oh-col>
+            <!-- <oh-col ohSpan="18"><textarea rows="4" oh-input [(ngModel)]="chiTietLichSuKham.thongTinThuoc"></textarea></oh-col> -->
+          </oh-row>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+  <ng-template #modalFooter>
+    <button class="float-right" oh-button ohSize="large" ohType="default" (click)="close()">
+      Đóng (<auto-back-home-comp></auto-back-home-comp>)
+    </button>
+  </ng-template>
+</oh-drawer>

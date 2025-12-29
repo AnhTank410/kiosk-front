@@ -1,0 +1,426 @@
+{
+	"info": {
+		"_postman_id": "f801843b-a71c-45d5-85cb-57b374b5b726",
+		"name": "KIOSK",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "35953397"
+	},
+	"item": [
+		{
+			"name": "2.1 getToken",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"UserName\": \"kioskca\",\r\n\t\"Password\": \"BF9C16A6!@#4A61\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://14.241.38.140:11248/api/GetToken",
+					"protocol": "http",
+					"host": [
+						"14",
+						"241",
+						"38",
+						"140"
+					],
+					"port": "11248",
+					"path": [
+						"api",
+						"GetToken"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.2 KQNhanLichSuKCB2024",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJraW9za2NhIiwiY2tzIjoiIiwia2lkIjoiIiwianRpIjoiNmRmN2E5NjMtODFlZi00OWExLWFmNjAtNGQ2Y2Y3YzllYzE4IiwiZXhwIjoxNzUwNzU1NDI2LCJpc3MiOiJraW9za2NhIiwiYXVkIjoiS2lvc2tDQSJ9.AxTSMefURwNmNuLlSiZ1XsEcLeMS-C5R8xlCwwHHplE",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"MaThe\": \"xxxxxxxxxx\",\r\n\t\"HoTen\": \"Trần Văn A\",\r\n\t\"NgaySinh\": \"05/03/1994\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://14.241.38.140:11248/api/KQNhanLichSuKCB2024",
+					"protocol": "http",
+					"host": [
+						"14",
+						"241",
+						"38",
+						"140"
+					],
+					"port": "11248",
+					"path": [
+						"api",
+						"KQNhanLichSuKCB2024"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.3 CheckPatientStatus",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJraW9za2NhIiwiY2tzIjoiIiwia2lkIjoiIiwianRpIjoiNmRmN2E5NjMtODFlZi00OWExLWFmNjAtNGQ2Y2Y3YzllYzE4IiwiZXhwIjoxNzUwNzU1NDI2LCJpc3MiOiJraW9za2NhIiwiYXVkIjoiS2lvc2tDQSJ9.AxTSMefURwNmNuLlSiZ1XsEcLeMS-C5R8xlCwwHHplE",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"SoCMND\": \"022097008622\",\r\n\t\"HoVaTen\": \"Nguyễn Trọng Ngọc\",\r\n\t\"NgayThangNamSinh\": \"1992-06-12\",\r\n\t \"GioiTinh\": \"Nam\",\r\n\t \"KiemTra\": \"0\",\r\n\t \"TatCa\": \"0\"\r\n}\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://14.241.38.140:11248/api/CheckPatientStatus",
+					"protocol": "http",
+					"host": [
+						"14",
+						"241",
+						"38",
+						"140"
+					],
+					"port": "11248",
+					"path": [
+						"api",
+						"CheckPatientStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.4 KioskRegister",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJraW9za2NhIiwiY2tzIjoiIiwia2lkIjoiIiwianRpIjoiYjU5YjgwOTMtNWQ2MS00ODc2LThjZGItYWI1MGY3YmUzMTE5IiwiZXhwIjoxNzUwNzU1NzE4LCJpc3MiOiJraW9za2NhIiwiYXVkIjoiS2lvc2tDQSJ9.ejz1353cNf_hAkmyC7JMhJrhqhvW7_681I33im_7rgg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"MaDK\": \"\",\r\n\t\"MaBenhNhan\": \"\",\r\n\t\"NgayDangKy\": \"2024-01-20\",\r\n\t\"HoVaTen\": \"Nguyễn Văn A\",\r\n\t\"NgayThangNamSinh\": \"2000-01-01\",\r\n\t\"GioiTinh\": \"1\",\r\n\t\"DanToc\": \"1\",\r\n\t\"QuocTich\": \"1\",\r\n\t\"SoCMND\": \"123456789000\",\r\n\t\"NgayCapCMND\": \"2020-01-01\",\r\n\t\"NoiCapCMND\": \"Công an tỉnh C\",\r\n\t\"DienThoai\": \"0912312312\",\r\n\t\"Email\": \"nguyenvana@gmail.com\",\r\n\t\"SoNha\": \"Xóm 5\",\r\n\t\"ThonPho\": \"Thôn Tri Lễ\",\r\n\t\"MaPhuongXa\": \"10165\",\r\n\t\"MaQuanHuyen\": \"278\",\r\n\t\"MaTinhThanh\": \"1\",\r\n\t\"MaDoiTuong\": \"1\",\r\n\t\"MaThe\": \"GB4333320692555\",\r\n\t\"MaSinhSong\": \"K1\",\r\n\t\"DiaChiThe\": \"20 Hồ Chí Minh, xã A, huyện B, tỉnh C\",\r\n\t\"NgayBatDau\": \"2020-01-01\",\r\n\t\"NgayKetThuc\": \"2024-12-31\",\r\n\t\"MaNoiDangKy\": \"33050\",\r\n\t\"Ngay5Nam\": \"2025-01-01\",\r\n\t\"MaNoiCap\": \"33\",\r\n\t\"MaPhong\": \"1\",\r\n\t\"MaTuyenDangKy\": \"3\",\r\n\t\"MaMoiQuanHe\": \"1\",\r\n\t\"NguoiNha\": \"Bố: Nguyễn Văn B\",\r\n\t\"NgaySinhNguoiNha\":\"1976-01-01\",\r\n\t\"DienThoaiNguoiNha\": \"0985868788\",\r\n\t\"DiaChiBaoTin\": \"20 Hồ Chí Minh, xã A, huyện B, tỉnh C\",\r\n\t\"MaNgheNghiep\": \"1\",\r\n\t\"NoiLamViec\": \"\",\r\n\t\"DieuTriNgoaiTru\": \"0\",\r\n\t\"MaNV\": null,\r\n\t\"LyDoKham\": \"\",\r\n\t\"MaHinhThuc\": \"\",\r\n\t\"MaDoiTuongKCB\": \"\",\r\n\t\"TrieuChung\": \"\",\r\n\t\"MaQuyenTC\": null,\r\n\t\"MaLyDoTC\": null,\r\n\t\"MaHinhThucTT\": null,\r\n\t\"GhiChuTC\": \"\",\r\n\t\"SoTienTU\": null,\r\n\t\"MaGoi\": null\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://14.241.38.140:11248/api/KioskRegister",
+					"protocol": "http",
+					"host": [
+						"14",
+						"241",
+						"38",
+						"140"
+					],
+					"port": "11248",
+					"path": [
+						"api",
+						"KioskRegister"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.5 GetOutpatientClinic",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJraW9za2NhIiwiY2tzIjoiIiwia2lkIjoiIiwianRpIjoiYjU5YjgwOTMtNWQ2MS00ODc2LThjZGItYWI1MGY3YmUzMTE5IiwiZXhwIjoxNzUwNzU1NzE4LCJpc3MiOiJraW9za2NhIiwiYXVkIjoiS2lvc2tDQSJ9.ejz1353cNf_hAkmyC7JMhJrhqhvW7_681I33im_7rgg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"MaKhoa\": \"Danh sách khoa cần lọc\",\r\n\t\"MaPhong\": \"Danh sách phòng cần lọc\",\r\n\t\"TuNgay\": \"24/06/2025\",\r\n\t\"DenNgay\": \"25/06/2025\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://14.241.38.140:11248/api/GetOutpatientClinic",
+					"protocol": "http",
+					"host": [
+						"14",
+						"241",
+						"38",
+						"140"
+					],
+					"port": "11248",
+					"path": [
+						"api",
+						"GetOutpatientClinic"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.6 GetCategory",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJraW9za2NhIiwiY2tzIjoiIiwia2lkIjoiIiwianRpIjoiYjU5YjgwOTMtNWQ2MS00ODc2LThjZGItYWI1MGY3YmUzMTE5IiwiZXhwIjoxNzUwNzU1NzE4LCJpc3MiOiJraW9za2NhIiwiYXVkIjoiS2lvc2tDQSJ9.ejz1353cNf_hAkmyC7JMhJrhqhvW7_681I33im_7rgg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"TenDanhMuc\": \"dmgioitinh\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://14.241.38.140:11248/api/GetCategory",
+					"protocol": "http",
+					"host": [
+						"14",
+						"241",
+						"38",
+						"140"
+					],
+					"port": "11248",
+					"path": [
+						"api",
+						"GetCategory"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.7 CheckPaymentStatus",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJraW9za2NhIiwiY2tzIjoiIiwia2lkIjoiIiwianRpIjoiYjU5YjgwOTMtNWQ2MS00ODc2LThjZGItYWI1MGY3YmUzMTE5IiwiZXhwIjoxNzUwNzU1NzE4LCJpc3MiOiJraW9za2NhIiwiYXVkIjoiS2lvc2tDQSJ9.ejz1353cNf_hAkmyC7JMhJrhqhvW7_681I33im_7rgg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"SoPhieu\": \"U24014985\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://14.241.38.140:11248/api/CheckPaymentStatus",
+					"protocol": "http",
+					"host": [
+						"14",
+						"241",
+						"38",
+						"140"
+					],
+					"port": "11248",
+					"path": [
+						"api",
+						"CheckPaymentStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.8 ConfirmPaymentStatus",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJraW9za2NhIiwiY2tzIjoiIiwia2lkIjoiIiwianRpIjoiYjU5YjgwOTMtNWQ2MS00ODc2LThjZGItYWI1MGY3YmUzMTE5IiwiZXhwIjoxNzUwNzU1NzE4LCJpc3MiOiJraW9za2NhIiwiYXVkIjoiS2lvc2tDQSJ9.ejz1353cNf_hAkmyC7JMhJrhqhvW7_681I33im_7rgg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"IsError\": 0,\r\n\t\"Message\": \"OK\",\r\n\t\"Data\": [\r\n\t\t{\r\n\t\t\t\"SoPhieu\": \"U24014985\",\r\n\t\t\t\"SoTienTU\": 1000000,\r\n\t\t\t\"DaTTKhongTienMat\": true\r\n\t\t}\r\n\t]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://14.241.38.140:11248/api/CheckPaymentStatus",
+					"protocol": "http",
+					"host": [
+						"14",
+						"241",
+						"38",
+						"140"
+					],
+					"port": "11248",
+					"path": [
+						"api",
+						"CheckPaymentStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.9 GetPatientInfo",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJraW9za2NhIiwiY2tzIjoiIiwia2lkIjoiIiwianRpIjoiYjU5YjgwOTMtNWQ2MS00ODc2LThjZGItYWI1MGY3YmUzMTE5IiwiZXhwIjoxNzUwNzU1NzE4LCJpc3MiOiJraW9za2NhIiwiYXVkIjoiS2lvc2tDQSJ9.ejz1353cNf_hAkmyC7JMhJrhqhvW7_681I33im_7rgg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"MaKCB\": \"2400xxxxxx\" }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://14.241.38.140:11248/api/GetPatientInfo",
+					"protocol": "http",
+					"host": [
+						"14",
+						"241",
+						"38",
+						"140"
+					],
+					"port": "11248",
+					"path": [
+						"api",
+						"GetPatientInfo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2.10 GetQueueNumbers",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJraW9za2NhIiwiY2tzIjoiIiwia2lkIjoiIiwianRpIjoiYjU5YjgwOTMtNWQ2MS00ODc2LThjZGItYWI1MGY3YmUzMTE5IiwiZXhwIjoxNzUwNzU1NzE4LCJpc3MiOiJraW9za2NhIiwiYXVkIjoiS2lvc2tDQSJ9.ejz1353cNf_hAkmyC7JMhJrhqhvW7_681I33im_7rgg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"NhomPhatSo\": 0,\r\n    \"NhomQuay\": 0,\r\n    \"DauSo\": \"0\",\r\n    \"DinhDangSo\": 4,\r\n    \"TruDauSo0\": false,\r\n    \"SoBatDau\": 0,\r\n    \"UuTien\": 0\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://14.241.38.140:11248/api/GetQueueNumbers",
+					"protocol": "http",
+					"host": [
+						"14",
+						"241",
+						"38",
+						"140"
+					],
+					"port": "11248",
+					"path": [
+						"api",
+						"GetQueueNumbers"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

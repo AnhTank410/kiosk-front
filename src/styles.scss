@@ -1,0 +1,139 @@
+#header-kiosk .ui-oh-logo-divider {
+  display: none;
+}
+
+#header-kiosk .ui-oh-logo-title {
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+.main-kiosk {
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: "OpenSans-SemiBold", "Segoe UI";
+}
+
+oh-card.color-white oh-card-meta * {
+  color: white;
+}
+
+.login-page .ui-input-affix-wrapper-lg .ui-input-lg {
+  height: auto;
+}
+
+.main-screen {
+  /* padding-inline: calc(700px - 22rem); */
+  height: 100%;
+  width: 100%;
+}
+
+.main-screen .ui-card-head {
+  border: none;
+}
+
+.main-screen .ui-card-head-title {
+  padding-bottom: 0;
+}
+
+.main-screen .ui-card-body {
+  padding: 0 20px;
+  width: 100% !important;
+  display: flex;
+  align-items: center;
+}
+
+.main-screen .ui-card-body h2 {
+  font-size: 30px;
+  color: white;
+  margin-bottom: 0;
+}
+
+.main-screen oh-main-content h3:first-child {
+  text-transform: uppercase;
+  color: #019721;
+  font-weight: 700;
+}
+
+.button-group {
+  height: auto;
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-direction: row;
+}
+
+html {
+  font-size: calc(1vh + 1vw);
+}
+
+button.button1,
+button.button2,
+button.button3 {
+  line-height: 1.2rem;
+  min-width: 20vw;
+  height: 2.5rem;
+  margin-inline: 15px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-size: 1rem;
+  box-shadow: 0 0.5px 1px -1px rgba(0, 0, 0, 0.16),
+    0 3px 6px 0 rgba(0, 0, 0, 0.12), 0 2.5px 6px 2px rgba(0, 0, 0, 0.09);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 2rem;
+  font-weight: bold;
+}
+
+button.button1 {
+  background: linear-gradient(170deg, #ff9800 0%, #ff9800 100%);
+  color: white;
+  border: 0px;
+}
+
+button.button1:active {
+  background: linear-gradient(170deg, #e2ae29 0%, #c78f00 100%);
+  top: 1px;
+}
+
+button.button2 {
+  background: linear-gradient(0deg, #129c17, #129c17),
+    linear-gradient(180deg, #2ccd32 0%, #188d1c 100%);
+  color: white;
+  border: 0px;
+}
+
+button.button3 {
+  background: linear-gradient(170deg, #4686ba 0%, #244dbf 100%);
+  color: white;
+  border: 0px;
+}
+
+@media print {
+  .phieu {
+    padding: 0;
+    margin: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+}
+
+.pdf-content {
+  width: 80mm !important;
+  height: 110mm !important;
+  border: 0.2mm dashed #000000 !important;
+  /* border-radius: 2mm !important;
+  padding-inline: 3mm !important; */
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-evenly !important;
+  font-size: 3mm !important;
+  line-height: 5mm !important;
+  padding: 0 !important; /* Loại bỏ padding */
+  margin: 0 !important; /* Loại bỏ margin */
+  overflow: hidden;
+}

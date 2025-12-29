@@ -1,0 +1,40 @@
+<div class="content">
+  <div class="title">
+    {{ BHYT ? "Lấy số thứ tự khám BHYT" : "Lấy số thứ tự khám viện phí" }}
+  </div>
+  <oh-spin
+    class="phieu-spin"
+    [ohSpinning]="loadingPhieuKham"
+    [ohTip]="'Đang lấy số thứ tự khám. Vui lòng chờ...'"
+    [ohSize]="'large'"
+  >
+    <div id="phieu-in" class="phieu">
+      <strong>Số thứ tự của người bệnh</strong>
+      <div class="so-phieu">{{ stt }}</div>
+      <p>
+        Đối tượng: <strong>{{ BHYT ? "BHYT" : "Viện phí" }}</strong>
+      </p>
+      <div class="note">
+        Hãy giữ phiếu số và đợi đến lượt của bạn ở quầy tiếp đón.
+      </div>
+    </div>
+  </oh-spin>
+  <div class="in-phieu">
+    <ng-container *ngIf="trangThaiInPhieu === 0">
+      <img class="rotating" height="40%" [src]="'loading.png' | assetUrl" />
+      <strong>Đang in. Vui lòng chờ!</strong>
+    </ng-container>
+    <ng-container *ngIf="trangThaiInPhieu === 1">
+      <strong>Đã in xong. Vui lòng lấy phiếu của bạn!!</strong>
+      <span style="font-size: 25px; text-align: center">
+        Tự động chuyển về màn hình chính sau
+        <auto-back-home-comp [time]="10" [reset]="false"></auto-back-home-comp>
+        giây!
+      </span>
+      <button class="button2" routerLink="/">Về lại màn hình chính</button>
+    </ng-container>
+    <ng-container *ngIf="trangThaiInPhieu === 2">
+      <strong style="color: red">Có lỗi xảy ra</strong>
+    </ng-container>
+  </div>
+</div>

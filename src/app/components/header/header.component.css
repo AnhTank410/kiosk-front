@@ -1,0 +1,247 @@
+header {
+  background-color: #00965a;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 93px;
+  z-index: 99;
+  padding: 1rem;
+  display: flex;
+  flex-direction: row;
+  align-content: center;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#header-kiosk {
+  user-select: none;
+}
+
+.left-header oh-logo {
+  line-height: 32px;
+  vertical-align: middle;
+  margin-left: 5px;
+}
+.left-header .root-menu-btn {
+  color: #ffffff;
+  margin: 6px 10px 4px 10px;
+  vertical-align: middle;
+}
+
+.left-header .root-menu-btn:hover {
+  color: #ffffffb8;
+}
+.middle-header {
+  vertical-align: middle;
+  padding-top: 8px;
+}
+.topbar-btn {
+  color: #ffffff;
+  width: 42px;
+  height: 42px;
+}
+
+.topbar-btn:hover {
+  background-color: #ffffff20;
+}
+
+.notif-btn .ms-Icon {
+  font-size: 20px;
+  vertical-align: text-top;
+}
+.topbar-avatar {
+  margin-left: -8px;
+  margin-top: -3px;
+}
+.ui-dropdown-trigger:hover {
+  border-color: transparent !important;
+}
+.main-loading-wrapper {
+  position: fixed;
+  top: 42px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #ffffff80;
+  text-align: center;
+  z-index: 999;
+}
+
+.main-loading-wrapper .spin-icon {
+  margin-top: 10%;
+}
+.ui-input-affix-wrapper {
+  padding: 0px 6px;
+  border: none;
+  opacity: 0.9;
+}
+
+.ui-dropdown-menu-item {
+  min-width: 300px;
+  padding: 15px 20px;
+}
+
+.ui-input-affix-wrapper:hover,
+.ui-input-affix-wrapper:focus {
+  opacity: 1;
+}
+
+.right-header-content {
+  display: flex;
+  text-align: right;
+  padding-right: 8px;
+  /* margin-top: -15px; */
+  align-items: center;
+  justify-content: end;
+}
+
+@media only screen and (max-width: 768px) {
+  .btn-search {
+    display: none;
+  }
+  .show-input-search-header-input {
+    background: #ffffff;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 42px;
+  }
+  .show-input-search-header-content-background {
+    padding: 20px;
+    box-shadow: 0px 0px 30px -15px;
+  }
+
+  .topbar-btn-menu-detail {
+    display: none;
+  }
+
+  .left-header oh-logo {
+    margin-left: -2px;
+  }
+}
+
+.search-overlay-wrapper {
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  right: 0px;
+  bottom: 0px;
+}
+
+@media only screen and (min-width: 769px) {
+  .show-input-search-header {
+    display: none;
+  }
+  .show-input-search-header-input {
+    display: none;
+  }
+  .topbar-btn-menu {
+    display: none;
+  }
+  .btninput-detail {
+    height: 25px;
+  }
+}
+
+@media only screen and (max-width: 375px) {
+  .oh-logo {
+    font-size: 23px;
+    line-height: 28px !important;
+  }
+
+  :host ::ng-deep .ui-oh-logo-divider {
+    display: none;
+  }
+
+  :host ::ng-deep .ui-oh-logo-title {
+    font-size: 15px;
+    line-height: 25px;
+    margin-left: 1px;
+  }
+}
+.ui-oh-logo-divider {
+  display: none;
+}
+@media only screen and (max-width: 320px) {
+  .oh-logo {
+    font-size: 20px;
+    line-height: 20px !important;
+  }
+
+  :host ::ng-deep .ui-oh-logo-divider {
+    display: none;
+  }
+
+  :host ::ng-deep .ui-oh-logo-title {
+    font-size: 12px;
+    line-height: 22px;
+    margin-left: 1px;
+  }
+}
+
+:host ::ng-deep .ui-drawer-body {
+  padding: 8px 16px;
+}
+
+.menu-user-info {
+  padding: 20px 20px;
+  border-bottom: solid 1px rgb(0 0 0 / 10%);
+}
+
+.menu-user-info h5 {
+  margin-bottom: 0;
+  margin-top: 5px;
+}
+
+.menu-user-info span {
+  font-size: 12px;
+}
+
+::ng-deep .menu-avatar .ui-avatar-string {
+  left: 26%;
+}
+
+.menu-item i {
+  vertical-align: baseline;
+}
+
+.truncate {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: white;
+  padding: 0;
+  margin: 0;
+}
+.right-header {
+  display: flex;
+  text-align: right;
+  padding-right: 8px;
+  align-items: center;
+  justify-content: end;
+}
+.dot-badge {
+  vertical-align: bottom;
+  margin-left: -8px;
+}
+
+::ng-deep .ui-oh-logo-svg {
+  position: relative;
+  bottom: 2px;
+}
+
+i {
+  font-size: 30px;
+  color: white;
+}
+
+::ng-deep oh-logo img {
+  height: 2rem !important;
+}
+
+.logo-title {
+  color: white;
+  font-weight: bolder;
+  font-size: 1.5rem;
+}

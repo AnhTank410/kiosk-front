@@ -1,0 +1,283 @@
+oh-spin {
+  height: 100%;
+  width: 100%;
+}
+
+.content {
+  background-color: #e7f1fc;
+}
+
+oh-spin::ng-deep .ui-spin-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding-inline: 20px;
+}
+
+oh-spin::ng-deep .ui-spin-text {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+#video {
+  transform: scaleX(-1);
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1rem;
+  text-align: center;
+}
+
+.thong-tin-benh-nhan {
+  width: 90%;
+  height: 80%;
+  border-radius: 20px;
+  border: 1px;
+  box-shadow: 0px 6px 6px 0px #0000004d;
+  border: 1px solid #c1c1c1;
+  background-color: white;
+  padding: 1rem 0.5rem 0.5rem 0.5rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.form-thong-tin {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.form-thong-tin oh-col {
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  line-height: 1.1rem;
+}
+
+.form-thong-tin oh-col strong {
+  white-space: nowrap;
+}
+
+.form-thong-tin oh-select {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.ten {
+  font-size: 1.5rem !important;
+  font-weight: bold !important;
+  line-height: 1.6rem !important;
+}
+
+input {
+  border: 1px solid #6c6767;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  font-weight: bold;
+  height: 50px;
+  font-size: 1.5rem !important;
+  padding: 10px;
+}
+
+button:disabled {
+  background: #6c6767 !important;
+}
+
+.camera-drawer {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.anh-dai-dien {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+
+.anh-dai-dien > img {
+  -webkit-transform: scaleX(-1);
+  transform: scaleX(-1);
+}
+
+.cam-img {
+  -webkit-transform: scaleX(-1);
+  transform: scaleX(-1);
+}
+
+oh-select {
+  width: 100%;
+}
+
+img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+::ng-deep video {
+  max-height: 80vh;
+  border-radius: 50%;
+}
+
+::ng-deep .cam-img {
+  border-radius: 50%;
+}
+
+.note {
+  /* width: 100%; */
+  text-align: center;
+  font-size: 1rem;
+  color: red;
+  margin: 0.5rem;
+}
+
+@media (max-aspect-ratio: 9/16) {
+  /* Áp dụng cho màn hình có tỉ lệ lớn hơn hoặc bằng 16:9 */
+  oh-spin::ng-deep .ui-spin-container {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-inline: 20px;
+    gap: 1rem;
+    padding-top: 2rem;
+  }
+
+  .anh-dai-dien > img {
+    max-width: 20vw;
+  }
+
+  .thong-tin-benh-nhan {
+    height: 90%;
+  }
+}
+
+.form-bhyt {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bhyt-layout {
+  height: 520px;
+  width: 780px;
+  border: 5px #529bb2 solid;
+  margin: 0;
+  padding: 5px;
+  box-sizing: border-box;
+  font-size: 0.5rem;
+  margin-top: 70px;
+
+  .bhyt-layout-2 {
+    margin: 0;
+    border: 2px #529bb2 solid;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    background-color: rgba(255, 255, 255, 0);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url(../../../assets/logo_bhxhvn.png) center no-repeat;
+      background-size: 30%;
+      opacity: 0.2;
+      z-index: 0;
+    }
+
+    .logo-bhyt {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      margin: 20px 0px 40px 0px;
+    }
+
+    .anh-dai-dien {
+      height: 60%;
+      border: 1px solid black;
+      margin-left: 10px;
+    }
+
+    .tieu-de {
+      padding-left: 40px;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: nowrap;
+      font-size: 1.6em;
+      line-height: 1.6em;
+
+      * {
+        text-transform: uppercase;
+        font-weight: bold;
+      }
+
+      .co-quan {
+        text-decoration: underline;
+        color: #498490;
+      }
+
+      .ten-the {
+        color: red;
+      }
+
+      .ma-the {
+        color: black;
+      }
+    }
+
+    .thong-tin {
+      width: 100%;
+      font-size: 0.7rem;
+      line-height: 0.7rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .qr-code {
+      margin: 5px;
+      padding: 2px;
+      border: 1px solid #529bb2;
+      height: 140px;
+      width: 140px;
+    }
+
+    .chu-ky {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: nowrap;
+      font-size: 1.3em;
+
+      .ngay-ky {
+        font-style: italic;
+      }
+
+      .nguoi-ky {
+        font-weight: bold;
+        text-align: center;
+        text-transform: uppercase;
+      }
+    }
+  }
+}

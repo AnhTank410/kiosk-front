@@ -1,0 +1,209 @@
+<div class="content">
+  <div class="title">{{steps[currentStep].title}}</div>
+  <oh-steps  id="steps" class="box px-4" ohSize="large" [ohCurrent]="currentStep">
+    <oh-step *ngFor="let step of steps" [ohTitle]="step?.title"></oh-step>
+  </oh-steps>
+  <oh-spin [ohSpinning]="loading" [ohTip]="loadingMessage">
+    <ng-container *ngIf="currentTemplateRef">
+      <ng-container *ngTemplateOutlet="currentTemplateRef"></ng-container>
+    </ng-container>
+  </oh-spin>
+</div>
+
+<ng-template #dangKyKham_template>
+  <div class="step-content">
+    <strong *ngIf="thongTinBenhNhan" class="thong-tin-benh-nhan">
+      {{ thongTinBenhNhan?.hoTen }} - {{ thongTinBenhNhan?.gioiTinh }}
+    </strong>
+    <div class="dich-vu-phong-kham">
+      <div class="box khung-chon-dich-vu">
+        <div class="ds-dich-vu-title">
+          <strong>
+            {{ cauHinh?.hisProvider?.toUpperCase() === "VNPT" ? "Dịch vụ" : "Khoa" }}
+          </strong>
+        </div>
+        <div class="ds-dich-vu">
+          <div *ngFor="let item of dsDichVu" (click)="chonDichVu(item)"
+            [class]="item === dichVu ? 'dich-vu dang-chon' : 'dich-vu khong-chon'">
+            <strong class="ten-dich-vu">
+              {{ cauHinh?.hisProvider?.toUpperCase() === "VNPT" ? item?.name : item?.ParentName}}
+            </strong>
+          </div>
+        </div>
+      </div>
+      <div class="box khung-chon-phong-kham">
+        <div class="ds-phong-kham-title">
+          <strong>
+            {{ cauHinh?.hisProvider?.toUpperCase() === "VNPT" ? "Phòng khám" : "Phòng khám/dịch vụ" }}
+          </strong>
+        </div>
+        <div class="ds-phong-kham">
+          <div *ngFor="let item of dsPhongKham" (click)="chonPhongKham(item)" [class]="
+              item === phongKham
+                ? 'box phong-kham dang-chon'
+                : 'box phong-kham khong-chon'
+            ">
+            <ng-container *ngIf="cauHinh?.hisProvider?.toUpperCase() === 'VNPT'">
+              <div class="ten-phong-kham">
+                {{ "Phòng " + item?.maPhong + " - " + item?.tenPhong }}
+              </div>
+              <div class="thong-tin-phong-kham">
+                <div class="dang-ky">
+                  Đăng ký: <strong>{{ item?.dangKy }}</strong>
+                </div>
+                <div class="cho-kham">
+                  Chờ khám: <strong>{{ item?.choKham }}</strong>
+                </div>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="cauHinh?.hisProvider?.toUpperCase() === 'EHC'">
+              <div class="ten-phong-kham">
+                {{ item?.TEN_PHONG_KHAM }}
+              </div>
+              <div class="thong-tin-phong-kham">
+                <div class="dang-ky">
+                  Đơn giá: <strong>{{ item?.DON_GIA_PHONG_KHAM }}</strong>
+                </div>
+                <div class="cho-kham">
+                  Giá BHYT: <strong>{{ item?.DON_GIA_BHYT }}</strong>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="button-group">
+      <!-- <button class="button1" [routerLink]="BHYT ? '/lay-so-kham/true' : '/lay-so-kham/false'">
+        <strong>Lấy số ngay</strong>
+      </button> -->
+      <button class="button2" (click)="dangKyKham()">
+        <strong>Đăng ký khám</strong>
+      </button>
+      <button class="button3" routerLink="/">
+        <strong> Thoát (<auto-back-home-comp></auto-back-home-comp>) </strong>
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #thanhToan_template>
+  <ng-container *ngIf="trangThaiThanhToan === -1">
+    <ng-container *ngTemplateOutlet="inPhieu_template"></ng-container>
+  </ng-container>
+  <ng-container *ngIf="trangThaiThanhToan === 0">
+    <div oh-row class="qr-thanh-toan">
+      <div oh-col ohSpan="12">
+        <oh-space ohDirection="vertical">
+          <oh-space-item>
+            <!-- <img style="width: 95%; height: auto;" [src]="qrImage" /> -->
+            <img style="width: 95%; height: auto;" [src]="src/assets/QRcode.png" />
+          </oh-space-item>
+          <oh-space-item>
+            <strong style="font-size: 1rem;">
+              Mã QR thanh toán sẽ hết hiệu lực trong
+              <auto-back-home-comp style="color: red" [time]="thoiGianChoThanhToan"
+                [reset]="false"></auto-back-home-comp>.
+            </strong>
+          </oh-space-item>
+        </oh-space>
+      </div>
+      <div oh-col ohSpan="12">
+        <oh-space ohDirection="vertical">
+          <oh-space-item>
+            <img style="width: 70%; max-height: 85%;" [src]="'user-qr-payment.png' | assetUrl" />
+          </oh-space-item>
+          <oh-space-item>
+            <strong style="font-size: 1rem;">Quý khách vui lòng sử dụng ứng dụng thanh toán quét QR để thanh toán</strong>
+          </oh-space-item>
+        </oh-space>
+      </div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="trangThaiThanhToan === 1">
+    <div class="content">
+      <img width="20%" [src]="'success.png' | assetUrl" />
+      <strong style="text-align: center; font-size: 2rem">Thanh toán thành công</strong>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="trangThaiThanhToan === 2">
+    <div class="content">
+      <img width="20%" [src]="'remove.png' | assetUrl" />
+      <strong style="text-align: center; font-size: 2rem">Thanh toán thất bại</strong>
+      <div class="button-group">
+        <button class="button2" (click)="kiemTraThanhToan()">Thử lại</button>
+        <button class="button1" routerLink="/">Thoát</button>
+      </div>
+    </div>
+  </ng-container>
+</ng-template>
+
+<ng-template #inPhieu_template>
+  <div id="phieu-in" class="box phieu">
+    <div class="so-phieu">{{ stt }}</div>
+    <div class="ten">{{ thongTinBenhNhan?.hoTen }}</div>
+    <div *ngIf="cauHinh.hisProvider.toUpperCase() == 'VNPT'" oh-row class="thong-tin-phieu">
+      <div oh-col ohSpan="8" class="label">Giới tính</div>
+      <div oh-col ohSpan="16" class="value">{{ thongTinBenhNhan?.gioiTinh }}</div>
+      <div oh-col ohSpan="8" class="label">Ngày sinh</div>
+      <div oh-col ohSpan="16" class="value">{{ thongTinBenhNhan?.ngaySinh }}</div>
+      <div oh-col ohSpan="8" class="label">Dịch vụ</div>
+      <div oh-col ohSpan="16" class="value">{{ dichVu?.name }}</div>
+      <div oh-col ohSpan="8" class="label">Phòng</div>
+      <div oh-col ohSpan="16" class="value">{{ "phòng " + phongKham?.maPhong + " - " + phongKham?.tenPhong }}</div>
+      <div oh-col ohSpan="8" class="label">Đối tượng</div>
+      <div oh-col ohSpan="16" class="value">{{ BHYT ? "BHYT" : "Viện phí" }}</div>
+      <div oh-col ohSpan="8" class="label">Mã bệnh án</div>
+      <div oh-col ohSpan="16" class="value">{{ thongTinBenhNhan?.maBenhAn }}</div>
+      <div oh-col ohSpan="8" class="label">Cần thanh toán</div>
+      <div oh-col ohSpan="16" class="value">{{ tongTien }} đ</div>
+    </div>
+    <div *ngIf="cauHinh.hisProvider.toUpperCase() == 'EHC'" oh-row class="thong-tin-phieu">
+      <div oh-col ohSpan="8" class="label">Giới tính</div>
+      <div oh-col ohSpan="16" class="value">{{ thongTinBenhNhan?.gioiTinh }}</div>
+      <div oh-col ohSpan="8" class="label">Ngày sinh</div>
+      <div oh-col ohSpan="16" class="value">{{ thongTinBenhNhan?.ngaySinh }}</div>
+      <div oh-col ohSpan="8" class="label">Khoa</div>
+      <div oh-col ohSpan="16" class="value">{{ dichVu?.TEN_KHOA }}</div>
+      <div oh-col ohSpan="8" class="label">Phòng/dịch vụ</div>
+      <div oh-col ohSpan="16" class="value">{{ "phòng " + phongKham?.MA_PHONG_KHAM + " - " + phongKham?.TEN_PHONG_KHAM
+        }}</div>
+      <div oh-col ohSpan="8" class="label">Đối tượng</div>
+      <div oh-col ohSpan="16" class="value">{{ BHYT ? "BHYT" : "Viện phí" }}</div>
+      <!-- <div oh-col ohSpan="8" class="label">Mã bệnh án</div>
+      <div oh-col ohSpan="16" class="value">{{ thongTinBenhNhan?.maBenhAn }}</div> -->
+      <div oh-col ohSpan="8" class="label">Cần thanh toán</div>
+      <div oh-col ohSpan="16" class="value">{{ tongTien }} đ</div>
+    </div>
+  </div>
+  <div class="in-phieu">
+    <ng-container *ngIf="trangThaiInPhieu === -1">
+      <div class="button-group">
+        <button class="button1" (click)="inPhieu()">
+          <strong>In phiếu</strong>
+        </button>
+        <button *ngIf="!BHYT && currentStep === 2 && cauHinh.choPhepThanhToan" class="button2" (click)="thanhToan()">
+          <strong>Thanh toán</strong>
+        </button>
+      </div>
+    </ng-container>
+    <ng-container *ngIf="trangThaiInPhieu === 0">
+      <img class="rotating" height="40%" [src]="'loading.png' | assetUrl" />
+      <strong>Đang in. Vui lòng chờ!</strong>
+    </ng-container>
+    <ng-container *ngIf="trangThaiInPhieu === 1">
+      <strong style="color: #0173b2">Đã in xong. Vui lòng lấy phiếu của bạn!!</strong>
+      <span style="font-size: 23px; text-align: center">Tự động chuyển về màn hình chính sau
+        <auto-back-home-comp [time]="10" [reset]="false"></auto-back-home-comp>
+        giây!</span>
+      <div class="button-group">
+        <button class="button1" routerLink="/">
+          <strong>Màn hình chính</strong>
+        </button>
+      </div>
+    </ng-container>
+    <ng-container *ngIf="trangThaiInPhieu === 2">
+      <strong style="color: red">Có lỗi xảy ra</strong>
+    </ng-container>
+  </div>
+</ng-template>

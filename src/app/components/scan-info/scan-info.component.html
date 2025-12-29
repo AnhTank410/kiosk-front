@@ -1,0 +1,69 @@
+<oh-spin class="content" [ohSpinning]="loading" [ohTip]="loadingMessage">
+  <div class="box">
+    <strong class="title">Vui lòng chọn một trong hai cách</strong>
+    <oh-row [ohGutter]="[24, 24]" class="scan-button-row">
+      <oh-col ohSpan="12">
+        <oh-row class="scan-button" (click)="scanCCCD()">
+          <oh-col ohSpan="12">
+            <strong>Đọc chip CCCD</strong>
+            <div class="instruction">
+              <span>B1: Nhấn vào nút "Đọc chip CCCD" để tiến vào trạng thái đọc chip.</span>
+              <span>B2: Chờ khoảng 3 giây rồi đặt CCCD gắn chip của người bệnh vào đầu đọc của thiết bị quét để định
+                danh.</span>
+            </div>
+          </oh-col>
+          <oh-col class="scan-image" ohSpan="12">
+            <img [src]="'scanQRCODE.jpg' | assetUrl" />
+          </oh-col>
+        </oh-row>
+      </oh-col>
+      <oh-col ohSpan="12">
+        <oh-row class="scan-button" (click)="(null)">
+          <oh-col ohSpan="12">
+            <strong>Quét QRCODE</strong>
+            <div class="instruction">
+              <span>
+                Đưa QRCODE trên CCCD/VNeID
+                <ng-container *ngIf="isBHYT">hoặc BHYT/VssID </ng-container>
+                để tra cứu lịch sử khám
+              </span>
+            </div>
+          </oh-col>
+          <oh-col class="scan-image" ohSpan="12">
+            <img [src]="'scanCCCD.jpg' | assetUrl" />
+          </oh-col>
+        </oh-row>
+      </oh-col>
+    </oh-row>
+  </div>
+  <div class="button-group">
+    <!-- <button *ngIf="backUrl.includes('dang-ky-kham')" class="button1" [routerLink]="
+        backUrl.includes('true') ? '/lay-so-kham/true' : '/lay-so-kham/false'
+      ">
+      <strong>Lấy số ngay</strong>
+    </button> -->
+    <button class="button3" routerLink="/">
+      <strong>Về màn hình chính</strong>
+    </button>
+  </div>
+</oh-spin>
+
+<!-- input để quét QRCODE -->
+<input #QRCODEInput style="position: fixed; top: -100px; left: -100px; z-index: -100" type="text" [(ngModel)]="qrcode"
+  (blur)="onBlur()" (ngModelChange)="scanQRCODE($event)" autofocus inputmode="none" />
+
+<!-- modalVisibleQuetVanTay -->
+<oh-modal [ohVisible]="modalVisibleQuetVanTay" ohTitle="" ohCentered ohCloseable="false" ohMaskClosable="false"
+  [ohFooter]="null">
+  <ng-container *ohModalContent>
+    <div class="modal-content">
+      <strong>Đặt ngón tay của bạn lên cảm biến</strong>
+      <img height="30%" [src]="'scanFingerprint.png' | assetUrl" />
+      <button class="button1" routerLink="scan-info" (click)="thoat()">
+        <strong>Quay lại</strong>
+      </button>
+    </div>
+  </ng-container>
+</oh-modal>
+
+<auto-back-home-comp hidden></auto-back-home-comp>

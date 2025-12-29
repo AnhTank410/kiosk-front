@@ -1,0 +1,86 @@
+.content {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.title {
+  font-weight: bold;
+  font-size: 1.5em;
+  text-align: center;
+}
+
+oh-spin.phieu-spin {
+  width: 50%;
+  min-height: 55%;
+  height: max-content;
+}
+
+oh-spin::ng-deep .ui-spin-container {
+  width: 100%;
+  height: 100%;
+}
+
+oh-spin::ng-deep .ui-spin-text {
+  font-size: 1rem;
+}
+
+.phieu {
+  width: 100%;
+  height: 100%;
+  border: 3px black;
+  border-style: dashed;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+}
+
+strong,
+.phieu p,
+.phieu .note {
+  font-size: 1.2em;
+  text-align: center;
+}
+
+.phieu .so-phieu {
+  font-weight: bold;
+  font-size: 3.5em;
+}
+
+.phieu .note {
+  width: 85%;
+  padding: 10px;
+  border-top: 2px black dotted;
+  text-align: center;
+}
+
+.in-phieu {
+  width: 60%;
+  height: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.in-phieu strong {
+  color: #0173b2;
+}
+
+.rotating {
+  animation: rotating 20000s steps(160000);
+}
+
+@keyframes rotating {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-3600000deg);
+  }
+}

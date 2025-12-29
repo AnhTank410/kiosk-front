@@ -1,0 +1,44 @@
+<button
+  *ngIf="type === 'lg'"
+  oh-button
+  ohType="text"
+  class="toolbar-btn"
+  title="{{ title }}"
+>
+  <i
+    oh-icon
+    [ohSrc]="iconfont ? '' : (icon)"
+    [ohType]="iconfont ? icon : ''"
+    [ohSize]="'lg'"
+  ></i
+  ><span>{{ title }}</span>
+</button>
+<button
+  *ngIf="type === 'md'"
+  oh-button
+  ohType="text"
+  class="toolbar-btn"
+  title="{{ title }}"
+>
+  <i
+    oh-icon
+    [ohSrc]="iconfont ? '' : (icon)"
+    [ohType]="iconfont ? icon : ''"
+  ></i
+  ><span>{{ title }}</span>
+</button>
+<button
+  *ngIf="type === 'sm'"
+  oh-button
+  ohType="text"
+  class="toolbar-btn-sm"
+  title="{{ title }}"
+>
+  <i
+    oh-icon
+    [ohSrc]="iconfont ? '' : (icon)"
+    [ohType]="iconfont ? icon : ''"
+    [ohSize]="'xs'"
+  ></i
+  ><span>{{ title }}</span>
+</button>

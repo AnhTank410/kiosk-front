@@ -1,0 +1,57 @@
+.login-page {
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  flex-direction: column;
+  align-content: center;
+  justify-content: center;
+}
+
+.login-panel {
+  padding-top: 40px;
+  padding-bottom: 25px;
+  border-radius: 2px;
+}
+
+.login-content {
+  padding: 20px 60px;
+}
+
+.login-content-main {
+  margin-top: 10px;
+  width: 100%;
+}
+
+.login-title {
+  margin-bottom: 15px;
+}
+
+.input-style:hover,
+.input_style:focus {
+  border-bottom: 1px solid #00965a;
+}
+
+.icon-prefix {
+  margin-right: 10px;
+}
+
+.remember-account {
+  margin-top: 5px;
+}
+
+.button-submit {
+  text-align: right;
+  width: 100%;
+}
+
+.title-child {
+  text-align: center;
+  margin-top: 30px;
+}
+
+@media (min-width: 320px) and (max-width: 575px) {
+  .login-content {
+    padding: 20px 30px;
+  }
+}

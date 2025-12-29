@@ -1,0 +1,43 @@
+<oh-page [close]="false">
+  <oh-layout>
+    <oh-spin
+      class="phieu-spin"
+      [ohSpinning]="loadingDSDV"
+      [ohTip]="'Đang tải thông tin thanh toán. Vui lòng chờ...'"
+      [ohSize]="'large'"
+    >
+      <oh-main-content>
+        <div class="thanhToanTitle">Thanh toán</div>
+        <div class="content">
+          <div class="inputSearch">
+            <div class="inputCode">
+              <input
+                id="inpitCodeID"
+                type="text"
+                oh-input
+                placeholder="Nhập mã bệnh án hoặc quét CCCD"
+                autofocus
+                autocomplete="off"
+                (onblur)="focus()"
+                [(ngModel)]="maBenhAn"
+                (keydown.enter)="thanhToan()"
+              />
+            </div>
+            <div class="btnPayment">
+              <button (click)="thanhToan()">Tra cứu</button>
+
+              <button class="btnBack" (click)="back()">
+                Thoát (<auto-back-home-comp></auto-back-home-comp>)
+              </button>
+            </div>
+          </div>
+          <img
+            class="thanhToanIMG"
+            [src]="'thanh-toan2.png' | assetUrl"
+            alt=""
+          />
+        </div>
+      </oh-main-content>
+    </oh-spin>
+  </oh-layout>
+</oh-page>

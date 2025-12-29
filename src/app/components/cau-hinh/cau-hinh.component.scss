@@ -1,0 +1,184 @@
+.content {
+  height: 100%;
+  width: 100% !important;
+  font-size: 0.9rem;
+  flex-direction: column;
+  padding: 10px 40px 10px 30px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.title {
+  font-size: calc(1.2rem);
+  font-weight: bold;
+}
+
+input {
+  border: 1px solid #6c6767;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  height: 2rem;
+  font-size: 1rem;
+}
+
+oh-input-number {
+  font-size: 1rem;
+  height: 2rem;
+  width: 100%;
+}
+
+::ng-deep .ui-switch {
+  min-width: 3rem;
+  height: 1.5rem;
+}
+
+::ng-deep .ui-switch-handle {
+  transform: scale(2.15);
+  top: 0.4rem;
+  left: 0.4rem;
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+::ng-deep .ui-switch-checked .ui-switch-handle {
+  left: calc(100% - 1.1rem);
+}
+
+oh-select::ng-deep oh-select-top-control oh-select-placeholder,
+oh-select::ng-deep oh-select-top-control oh-select-item {
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+oh-select::ng-deep oh-select-top-control {
+  height: 2rem !important;
+}
+
+oh-input-number::ng-deep {
+  display: flex;
+  align-items: center;
+}
+
+.switch {
+  width: 100%;
+  float: left;
+}
+
+.success {
+  height: 1.5rem;
+  margin-left: 10px;
+}
+
+@media (max-width: 1080px) {
+  .button-chon-vi-tri img {
+    height: 100% !important;
+  }
+}
+
+::ng-deep .ui-drawer-title {
+  font-size: 1rem;
+}
+
+.drawer-content {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: column;
+  touch-action: none;
+  gap: 1rem;
+}
+
+.drawer-content oh-col {
+  display: flex;
+  padding-left: 0.5rem;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 2rem;
+}
+
+.drawer-content .note {
+  font-size: 1rem;
+  text-align: center;
+}
+
+.drawer-content .drawer-title {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.ban-do {
+  position: relative;
+  width: 90%;
+  height: max-content;
+}
+
+.vi-tri {
+  position: absolute;
+  height: 7%;
+}
+
+::ng-deep .ui-tooltip-inner {
+  font-size: 1rem;
+}
+
+.cau-hinh {
+  width: 100%;
+  /* height: 85%; */
+  gap: 0.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-y: hidden;
+  overflow-x: hidden;
+}
+
+::ng-deep {
+  .ui-switch-handle::before {
+    border-radius: 50%;
+    top: 2px;
+    right: 2px;
+    bottom: 2px;
+    left: 2px;  
+  }
+
+  .ui-switch:not(.ui-switch-disabled):active .ui-switch-handle::before {
+    right: 0;
+  }
+
+  .ui-switch:not(.ui-switch-disabled):active.ui-switch-checked
+    .ui-switch-handle::before {
+    left: 0;
+  }
+
+  button.map-button {
+    width: 100%;
+    border-radius: 0.2rem;
+    min-height: 2rem;
+    background: linear-gradient(180deg, #0e8d28 0%, #056f25 100%);
+    border: 1px solid #0a3652;
+    box-shadow: 0px 4px 4px 0px #00000040;
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+textarea {
+  font-size: 0.8rem;
+}
+
+*[oh-col], oh-col {
+  display: flex;
+  align-items: center;
+}

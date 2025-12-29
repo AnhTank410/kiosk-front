@@ -1,0 +1,134 @@
+<ul
+  *ngIf="menuConfig && menuConfig.length > 0"
+  oh-menu
+  ohMode="inline"
+  style="padding: 10px 2px 20px 20px"
+>
+  <ng-container *ngFor="let menu of menuConfig; let i = index">
+    <li
+      *ngIf="menu.childs && menu.childs.length > 0"
+      oh-submenu
+      [ohTitle]="menu.title"
+      [ohIcon]="menu.iconfont ? menu.icon : ''"
+      ohOpen
+    >
+      <ul>
+        <ng-container *ngFor="let item of menu.childs; let j = index">
+          <li
+            *ngIf="item.routerLink"
+            oh-menu-item
+            routerLink="{{ item.routerLink }}"
+            title="{{ item.title }}"
+            [ohSelected]="activeRouter | activeUrlCheck: item.routerLink"
+            (click)="onClick(item)"
+          >
+            <ng-container *ngIf="item.icon">
+              <ng-container *ngIf="!!item.iconfont; else elseTemplate">
+                <i oh-icon [ohType]="item.icon" [ohSize]="'xs'"></i
+                >{{ item.title }}
+              </ng-container>
+              <ng-template #elseTemplate>
+                <i oh-icon [ohSrc]="item.icon" [ohSize]="'xs'"></i
+                >{{ item.title }}
+              </ng-template>
+            </ng-container>
+          </li>
+          <li
+            *ngIf="item.ohRouterLink"
+            oh-menu-item
+            ohRouterLink="{{ item.ohRouterLink }}"
+            title="{{ item.title }}"
+            [ohSelected]="activeRouter | activeUrlCheck: item.routerLink"
+            (click)="onClick(item)"
+          >
+            <ng-container *ngIf="item.icon">
+              <ng-container *ngIf="!!item.iconfont; else elseTemplate">
+                <i oh-icon [ohType]="item.icon" [ohSize]="'xs'"></i
+                >{{ item.title }}
+              </ng-container>
+              <ng-template #elseTemplate>
+                <i oh-icon [ohSrc]="item.icon" [ohSize]="'xs'"></i
+                >{{ item.title }}
+              </ng-template>
+            </ng-container>
+          </li>
+          <li
+            *ngIf="item.href"
+            oh-menu-item
+            [ohSelected]="activeRouter | activeUrlCheck: item.routerLink"
+          >
+            <a href="{{ item.href }}" title="{{ item.title }}" target="_blank">
+              <ng-container *ngIf="item.icon">
+                <ng-container *ngIf="!!item.iconfont; else elseTemplate">
+                  <i oh-icon [ohType]="item.icon" [ohSize]="'xs'"></i
+                  >{{ item.title }}
+                </ng-container>
+                <ng-template #elseTemplate>
+                  <i oh-icon [ohSrc]="item.icon" [ohSize]="'xs'"></i
+                  >{{ item.title }}
+                </ng-template>
+              </ng-container>
+            </a>
+          </li>
+        </ng-container>
+      </ul>
+    </li>
+
+    <ng-container *ngIf="!menuConfig || menuConfig.length <= 0">
+      <li
+        *ngIf="menu.routerLink"
+        oh-menu-item
+        routerLink="{{ menu.routerLink }}"
+        title="{{ menu.title }}"
+        [ohSelected]="activeRouter | activeUrlCheck: item.routerLink"
+        (click)="onClick(menu)"
+      >
+        <ng-container *ngIf="menu.icon">
+          <ng-container *ngIf="!!menu.iconfont; else elseTemplate">
+            <i oh-icon [ohType]="menu.icon" [ohSize]="'xs'"></i>{{ menu.title }}
+          </ng-container>
+          <ng-template #elseTemplate>
+            <i oh-icon [ohSrc]="menu.icon" [ohSize]="'xs'"></i
+            >{{ menu.title }}
+          </ng-template>
+        </ng-container>
+      </li>
+      <li
+        *ngIf="menu.ohRouterLink"
+        oh-menu-item
+        ohRouterLink="{{ menu.ohRouterLink }}"
+        title="{{ menu.title }}"
+        [ohSelected]="activeRouter | activeUrlCheck: item.routerLink"
+        (click)="onClick(menu)"
+      >
+        <ng-container *ngIf="menu.icon">
+          <ng-container *ngIf="!!menu.iconfont; else elseTemplate">
+            <i oh-icon [ohType]="menu.icon" [ohSize]="'xs'"></i>{{ menu.title }}
+          </ng-container>
+          <ng-template #elseTemplate>
+            <i oh-icon [ohSrc]="menu.icon" [ohSize]="'xs'"></i
+            >{{ menu.title }}
+          </ng-template>
+        </ng-container>
+      </li>
+      <li
+        *ngIf="menu.href"
+        oh-menu-item
+        [ohSelected]="activeRouter | activeUrlCheck: item.routerLink"
+      >
+        <a href="{{ menu.href }}" title="{{ menu.title }}" target="_blank">
+          <ng-container *ngIf="menu.icon">
+            <ng-container *ngIf="!!menu.iconfont; else elseTemplate">
+              <i oh-icon [ohType]="menu.icon" [ohSize]="'xs'"></i
+              >{{ menu.title }}
+            </ng-container>
+            <ng-template #elseTemplate>
+              <i oh-icon [ohSrc]="menu.icon" [ohSize]="'xs'"></i
+              >{{ menu.title }}
+            </ng-template>
+          </ng-container>
+        </a>
+      </li>
+    </ng-container>
+  </ng-container>
+</ul>

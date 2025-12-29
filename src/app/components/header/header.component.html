@@ -1,0 +1,27 @@
+<header id="header-kiosk">
+  <div class="left-header">
+    <a routerLink="/" style="display: flex">
+      <oh-logo [ohColor]="'#ffffff'" [ohTitle]="" [ohSize]="{ size: 'xxl', liteMode: true }" class="oh-logo"
+        [ohSrc]="'assets/logo.png'">
+      </oh-logo>
+      <span class="logo-title">{{ cauHinh?.tenBenhVien }}</span>
+    </a>
+  </div>
+
+  <div class="right-header">
+    <div class="right-header-content">
+      <!-- <ng-container *ngIf="!fullScreen; else elseTemplate">
+        <button oh-button ohType="text" class="topbar-btn topbar-btn-menu-detail" (click)="openFullscreen()">
+          <i oh-icon ohType="FullView" [ohSize]="'xl'" style="font-weight: 900"></i>
+        </button>
+      </ng-container>
+      <ng-template #elseTemplate>
+        <button oh-button ohType="text" class="topbar-btn topbar-btn-menu-detail" (click)="closeFullscreen()">
+          <i hidden oh-icon ohType="FocusView" [ohSize]="'xl'" style="font-weight: 900"></i>
+        </button>
+      </ng-template> -->
+      <i oh-icon ohType="HomeSolid" [ohSize]="'xl'" style="font-weight: 900" routerLink="/" ohColor="white"
+        class="ml-4"></i>
+    </div>
+  </div>
+</header>

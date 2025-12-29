@@ -1,0 +1,177 @@
+<oh-page [close]="false">
+  <oh-layout>
+    <oh-main-content>
+      <div class="content">
+        <oh-spin
+          class="phieu-spin"
+          [ohSpinning]="loadingThanhToan"
+          [ohTip]="'Đang tải thông tin thanh toán. Vui lòng chờ...'"
+          [ohSize]="'large'"
+        >
+          <div class="infoBenhNhan">
+            <oh-row [ohGutter]="[16, 24]">
+              <oh-col ohSpan="5">Mã bệnh nhân: </oh-col>
+              <oh-col ohSpan="7"
+                ><input oh-input [ngModel]="hoaDon.maNb" [disabled]="true"
+              /></oh-col>
+              <oh-col ohSpan="1"></oh-col>
+              <oh-col ohSpan="4">Mã bênh án: </oh-col>
+              <oh-col ohSpan="7"
+                ><input oh-input [ngModel]="hoaDon.maHoSo" [disabled]="true"
+              /></oh-col>
+            </oh-row>
+            <oh-row [ohGutter]="[16, 24]">
+              <oh-col ohSpan="5">Họ và tên: </oh-col>
+              <oh-col ohSpan="19"
+                ><input oh-input [ngModel]="hoaDon.tenNb" [disabled]="true"
+              /></oh-col>
+            </oh-row>
+            <oh-row [ohGutter]="[16, 24]">
+              <oh-col ohSpan="5">Địa chỉ: </oh-col>
+              <oh-col ohSpan="19"
+                ><input oh-input [ngModel]="hoaDon.diaChi" [disabled]="true"
+              /></oh-col>
+            </oh-row>
+            <oh-row [ohGutter]="[16, 24]">
+              <oh-col ohSpan="5">Ngày sinh: </oh-col>
+              <oh-col ohSpan="7"
+                ><input
+                  oh-input
+                  [ngModel]="convertToDate(hoaDon.ngaySinh)"
+                  [disabled]="true"
+              /></oh-col>
+              <oh-col ohSpan="1"></oh-col>
+              <oh-col ohSpan="4">Ngày vào viện: </oh-col>
+              <oh-col ohSpan="7"
+                ><input
+                  oh-input
+                  [ngModel]="convertToDate(hoaDon.ngayLap)"
+                  [disabled]="true"
+              /></oh-col>
+            </oh-row>
+          </div>
+          <div class="infoPayment">
+            <oh-table
+              [ohData]="infoHoaDon"
+              #hoaDonTable
+              [ohScroll]="{ x: '100%', y: '380px' }"
+              ohShowPagination="false"
+              [ohPageSize]="[1000]"
+            >
+              <thead>
+                <tr>
+                  <th class="borderRadiusTL" ohWidth="80px">STT</th>
+                  <th>Số phiếu</th>
+                  <th colspan="2">Tên dich vụ</th>
+                  <th colspan="1">Đơn giá</th>
+                  <th>Số lượng</th>
+                  <th colspan="1" class="borderRadiusTR">Thành tiền</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of hoaDonTable.data; index as stt">
+                  <td ohWidth="80px">
+                    {{ stt + 1 }}
+                  </td>
+                  <td>{{ item.soPhieu }}</td>
+                  <td colspan="2">{{ item.chiDinh.tenDichVu }}</td>
+                  <td colspan="1">{{ item.chiDinh.donGia | priceFormat }}</td>
+                  <td>{{ item.chiDinh.soLuong }}</td>
+                  <td colspan="1">{{ item.chiDinh.tongTien | priceFormat }}</td>
+                </tr>
+              </tbody>
+            </oh-table>
+            <div class="tongThanhToan">
+              <oh-row>
+                <oh-col ohSpan="12"></oh-col>
+                <oh-col class="phaiThanhToan" ohSpan="12"
+                  >Phải thanh toán: {{ hoaDon.tongTien | priceFormat }}</oh-col
+                >
+              </oh-row>
+            </div>
+          </div>
+          <div class="btnPayment">
+            <button (click)="thanhtoan()">Thanh toán</button>
+            <button class="btnBack" (click)="back()">
+              Quay lại màn hình chính (<auto-back-home-comp
+              ></auto-back-home-comp>)
+            </button>
+          </div>
+        </oh-spin>
+      </div>
+    </oh-main-content>
+  </oh-layout>
+  <oh-drawer
+    [ohTitle]="'Vui lòng quét mã QRcode để thực hiện thanh toán'"
+    ohWidth="100%"
+    ohClosable="false"
+    [ohVisible]="drawerVisible"
+    ohPlacement="right"
+    (ohOnClose)="close()"
+    [ohFooter]="modalFooter"
+    ohMaskClosable="false"
+  >
+    <ng-container *ohDrawerContent>
+      <div class="qrcode">
+        <img [src]="'QRcode.png' | assetUrl" alt="" />
+      </div>
+    </ng-container>
+    <ng-template #modalFooter>
+      <button
+        class="float-right"
+        oh-button
+        ohSize="large"
+        ohType="default"
+        (click)="close()"
+      >
+        Đóng (<auto-back-home-comp></auto-back-home-comp>)
+      </button>
+    </ng-template>
+  </oh-drawer>
+  <!-- modalVisibleThanhToanThanhCong -->
+  <oh-modal
+    [ohVisible]="modalVisibleThanhToanThanhCong"
+    ohTitle=""
+    ohCentered
+    ohCloseable="false"
+    ohMaskClosable="false"
+    [ohFooter]="null"
+  >
+    <ng-container *ohModalContent>
+      <div class="modal-content">
+        <strong>Thanh toán thành công</strong>
+        <img height="30%" [src]="'success.png' | assetUrl" />
+        <div class="button-group">
+          <button class="button2" (click)="close()">
+            <strong>Xác nhận</strong>
+          </button>
+        </div>
+      </div>
+    </ng-container>
+  </oh-modal>
+
+  <!-- modalVisibleThanhToanThatBai -->
+  <oh-modal
+    [ohVisible]="modalVisibleThanhToanThatBai"
+    ohTitle=""
+    ohCentered
+    ohCloseable="false"
+    ohMaskClosable="false"
+    [ohFooter]="null"
+  >
+    <ng-container *ohModalContent>
+      <div class="modal-content">
+        <strong>Thanh toán thất bại</strong>
+        <img height="30%" [src]="'note.png' | assetUrl" />
+        <div class="button-group">
+          <button class="button1" (click)="thanhtoan()">
+            <strong>Thử lại</strong>
+          </button>
+          <button class="button2" (click)="huyThanhToan()">
+            <strong>Thoát</strong>
+          </button>
+        </div>
+      </div>
+    </ng-container>
+  </oh-modal>
+</oh-page>

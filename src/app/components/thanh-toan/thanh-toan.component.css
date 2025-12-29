@@ -1,0 +1,65 @@
+.content {
+  border: 1px solid #000000;
+  border-radius: 10px;
+  height: 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.inputSearch {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+.inputCode {
+  margin: 24px 24px;
+  width: 30%;
+}
+input {
+  padding: 12px;
+  font-size: 24px;
+}
+.thanhToanIMG {
+  border-radius: 50%;
+  width: 20vh;
+  height: 20vh;
+  margin-top: 50px;
+}
+.thanhToanTitle {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+button {
+  background: linear-gradient(180deg, #2ccd32 0%, #188d1c 100%);
+  border: 1px solid #129c17;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 500;
+  color: white;
+  margin-right: 20px;
+  font-size: 20px;
+}
+.btnPayment {
+  display: flex;
+  justify-content: center;
+  margin: 24px;
+}
+
+.btnBack {
+  background: linear-gradient(180deg, #2c97cd 0%, #18668d 100%) !important;
+  color: white;
+  padding: 8px 10px;
+  border: 0px;
+  border-radius: 10px;
+}
+oh-row {
+  width: 100%;
+}
+::ng-deep .ui-message-custom-content {
+  font-size: 18px;
+}
+::ng-deep .ms-Icon--Warning {
+  font-size: 18px;
+}

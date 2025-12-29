@@ -1,0 +1,65 @@
+<div class="px-5 content">
+  <div class="title">Danh mục dịch vụ</div>
+  <div class="wapper">
+    <oh-spin class="phieu-spin" [ohSpinning]="loadingDSDV" [ohTip]="''"
+      [ohSize]="'large'">
+      <div class="mb-3 mt-3">
+        <oh-row class="searchBox">
+          <oh-col ohSpan="2" class="searchBoxLable">Tên DV:</oh-col>
+          <oh-col ohSpan="5" class=""><input type="text" ohSize="large" [(ngModel)]="tenDichVu" oh-input /></oh-col>
+          <oh-col ohSpan="2" class="searchBoxLable">Mã DV:</oh-col>
+          <oh-col ohSpan="5" class=""><input type="text" ohSize="large" [(ngModel)]="maDichVu" oh-input /></oh-col>
+          <oh-col ohSpan="2" class="searchBoxLable">Đơn vị:</oh-col>
+          <oh-col ohSpan="5" class=""><input type="text" ohSize="large" [(ngModel)]="donVi" oh-input /></oh-col>
+          <oh-col ohSpan="3">
+            <button oh-button class="search-button" ohType="primary" (click)="search()">
+              Tìm kiếm
+              <i oh-icon [ohType]="'Search'" [ohSize]="'xl'"></i>
+            </button>
+          </oh-col>
+        </oh-row>
+      </div>
+    </oh-spin>
+  </div>
+  <div class="wapper">
+    <oh-spin class="phieu-spin" [ohSpinning]="loadingDSDV" [ohTip]="'Đang tải danh sách dịch vụ. Vui lòng chờ...'"
+      [ohSize]="'large'">
+      <oh-table class="mb-4" [ohData]="dataToShow" [ohScroll]="{ x: '100%', y: 'calc(100vh - 600px)' }"
+        ohShowPagination="false" [ohBordered]="true" [ohPageSize]="[1000]"> 
+        <thead>
+          <tr>
+            <th class="borderRadiusTL" ohWidth="80px">STT</th>
+            <th>Mã dịch vụ</th>
+            <th ohSpan="2">Tên dịch vụ</th>
+            <th>Đơn vị</th>
+            <th>Giá BHYT</th>
+            <th>Giá viện phí</th>
+            <th class="borderRadiusTR">Giá yêu cầu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of dataToShow; index as stt">
+            <td>{{ stt + 1 + 10 * (currentPage - 1) }}</td>
+            <td>{{ data.code }}</td>
+            <td ohSpan="2">{{ data.name }}</td>
+            <td>Lần</td>
+            <td>{{data.donGiaBaoHiem !=null ? ( data.donGiaBaoHiem | priceFormat ): '0 VND'}}</td>
+            <td>{{data.donGiaVienPhi !=null ? ( data.donGiaVienPhi | priceFormat ): '0 VND'}}</td>
+            <td>{{data.donGiaDichVu !=null ? ( data.donGiaDichVu | priceFormat ): '0 VND'}}</td>
+          </tr>
+        </tbody>
+      </oh-table>
+      <oh-pagination class="pt-4 pb-4" [ohPageIndex]="currentPage" [ohTotal]="searchResults.length"
+        [ohShowTotal]="rangeTemplate" (ohPageIndexChange)="handlePageChange($event)"></oh-pagination>
+      <ng-template #rangeTemplate let-range="range" let-total>
+        {{ range[0] }} đến {{ range[1] }} / {{ total }}
+      </ng-template>
+    </oh-spin>
+  </div>
+
+  <div class="button-group">
+    <button class="button2" (click)="back()">
+      Về trang chủ (<auto-back-home-comp></auto-back-home-comp>)
+    </button>
+  </div>
+</div>
